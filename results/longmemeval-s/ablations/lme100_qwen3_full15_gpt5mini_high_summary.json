@@ -1,0 +1,89 @@
+{
+  "tag": "lme100_qwen3_full15_gpt5mini_high",
+  "release": "v0.4.2",
+  "commit": "270729da54d2c2a1da30f01a261fef2917d7dddd",
+  "arm": "sj_v042_qwen3_full15",
+  "reader_model": "openai/gpt-5-mini",
+  "judge_model": "openai/gpt-4o-2024-08-06",
+  "n_total": 100,
+  "overall": {
+    "correct": 96,
+    "total": 100,
+    "accuracy_pct": 96.0,
+    "wilson_ci95_pct": [
+      90.16,
+      98.43
+    ]
+  },
+  "answerable": {
+    "correct": 90,
+    "total": 94,
+    "accuracy_pct": 95.74,
+    "wilson_ci95_pct": [
+      89.56,
+      98.33
+    ]
+  },
+  "abstention": {
+    "correct": 6,
+    "total": 6,
+    "accuracy_pct": 100.0
+  },
+  "by_category_answerable": {
+    "single-session-user": {
+      "correct": 13,
+      "total": 13,
+      "accuracy_pct": 100.0,
+      "all_gold_pct": 100.0
+    },
+    "single-session-assistant": {
+      "correct": 11,
+      "total": 11,
+      "accuracy_pct": 100.0,
+      "all_gold_pct": 100.0
+    },
+    "single-session-preference": {
+      "correct": 5,
+      "total": 6,
+      "accuracy_pct": 83.33,
+      "all_gold_pct": 83.33
+    },
+    "multi-session": {
+      "correct": 22,
+      "total": 24,
+      "accuracy_pct": 91.67,
+      "all_gold_pct": 95.83
+    },
+    "temporal-reasoning": {
+      "correct": 24,
+      "total": 25,
+      "accuracy_pct": 96.0,
+      "all_gold_pct": 100.0
+    },
+    "knowledge-update": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "all_gold_pct": 100.0
+    }
+  },
+  "xray_misses": {
+    "total_misses": 4,
+    "retrieval_misses": 2,
+    "synthesis_or_packing_misses": 2,
+    "abstention_misses": 0
+  },
+  "efficiency": {
+    "mean_context_chars": 183370.8,
+    "truncated_count": 0,
+    "mean_prompt_tokens": 39124.8,
+    "p50_prompt_tokens": 39446,
+    "mean_completion_tokens": 1423.2,
+    "mean_reasoning_tokens": 1306.9,
+    "mean_search_ms": 12.282,
+    "mean_reader_wall_ms": 12270.9,
+    "reader_cost_usd": 1.2628,
+    "judge_cost_usd": 0.0576,
+    "total_cost_usd": 1.3204
+  }
+}

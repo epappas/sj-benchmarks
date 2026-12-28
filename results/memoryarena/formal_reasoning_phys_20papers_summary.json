@@ -1,0 +1,233 @@
+{
+  "benchmark": "ZexueHe/memoryarena (formal_reasoning_phys, split=test, ALL 20/20 papers, 86 subtasks)",
+  "release": "v0.4.2",
+  "commit": "270729da54d2c2a1da30f01a261fef2917d7dddd",
+  "agent_model": "gpt-6.3-astra",
+  "judge_model": "gpt-6.3-astra",
+  "arms": {
+    "sj_v042_hybrid": {
+      "papers_evaluated": 20,
+      "total_subtasks": 86,
+      "subtask_correct": 57,
+      "micro_subtask_accuracy_pct": 66.28,
+      "micro_wilson_ci95_pct": [
+        55.78,
+        75.38
+      ],
+      "overall_average_passrate": 0.75,
+      "overall_average_passrate_pct": 75.0,
+      "papers_correct": 15,
+      "avg_progress_score": 0.7188,
+      "avg_progress_score_pct": 71.88,
+      "average_memory_length_tokens": 758.66,
+      "max_memory_length_tokens": 2588,
+      "average_task_time_sec": 195.4,
+      "min_k": 2,
+      "passrate_at_k": [
+        0.8,
+        0.75,
+        0.6111,
+        0.7,
+        0.5,
+        0.6667,
+        0.3333,
+        0.3333,
+        0.5,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cummulative_passrate_at_k": [
+        0.8,
+        0.775,
+        0.7241,
+        0.7206,
+        0.7083,
+        0.7067,
+        0.6923,
+        0.679,
+        0.6747,
+        0.6667,
+        0.6588,
+        0.6628
+      ],
+      "sj_telemetry": {
+        "hybrid_recalls": 86,
+        "lexical_fallback_recalls": 0,
+        "lexical_recalls": 0,
+        "mean_remember_ms": 325.98,
+        "mean_recall_ms": 88.98
+      }
+    },
+    "memoryarena_bm25": {
+      "papers_evaluated": 20,
+      "total_subtasks": 86,
+      "subtask_correct": 61,
+      "micro_subtask_accuracy_pct": 70.93,
+      "micro_wilson_ci95_pct": [
+        60.6,
+        79.47
+      ],
+      "overall_average_passrate": 0.75,
+      "overall_average_passrate_pct": 75.0,
+      "papers_correct": 15,
+      "avg_progress_score": 0.7271,
+      "avg_progress_score_pct": 72.71,
+      "average_memory_length_tokens": 772.72,
+      "max_memory_length_tokens": 2674,
+      "average_task_time_sec": 239.2,
+      "min_k": 2,
+      "passrate_at_k": [
+        0.8,
+        0.7,
+        0.6667,
+        0.7,
+        1.0,
+        0.6667,
+        0.3333,
+        0.6667,
+        0.5,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "cummulative_passrate_at_k": [
+        0.8,
+        0.75,
+        0.7241,
+        0.7206,
+        0.7361,
+        0.7333,
+        0.7179,
+        0.716,
+        0.7108,
+        0.7143,
+        0.7059,
+        0.7093
+      ],
+      "sj_telemetry": null
+    },
+    "memoryarena_dense_rag": {
+      "papers_evaluated": 20,
+      "total_subtasks": 86,
+      "subtask_correct": 61,
+      "micro_subtask_accuracy_pct": 70.93,
+      "micro_wilson_ci95_pct": [
+        60.6,
+        79.47
+      ],
+      "overall_average_passrate": 0.75,
+      "overall_average_passrate_pct": 75.0,
+      "papers_correct": 15,
+      "avg_progress_score": 0.7285,
+      "avg_progress_score_pct": 72.85,
+      "average_memory_length_tokens": 772.2,
+      "max_memory_length_tokens": 2711,
+      "average_task_time_sec": 238.01,
+      "min_k": 2,
+      "passrate_at_k": [
+        0.8,
+        0.75,
+        0.6667,
+        0.7,
+        0.75,
+        0.6667,
+        0.3333,
+        1.0,
+        0.5,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cummulative_passrate_at_k": [
+        0.8,
+        0.775,
+        0.7414,
+        0.7353,
+        0.7361,
+        0.7333,
+        0.7179,
+        0.7284,
+        0.7229,
+        0.7143,
+        0.7059,
+        0.7093
+      ],
+      "sj_telemetry": null
+    },
+    "memoryarena_long_context": {
+      "papers_evaluated": 20,
+      "total_subtasks": 86,
+      "subtask_correct": 62,
+      "micro_subtask_accuracy_pct": 72.09,
+      "micro_wilson_ci95_pct": [
+        61.83,
+        80.47
+      ],
+      "overall_average_passrate": 0.75,
+      "overall_average_passrate_pct": 75.0,
+      "papers_correct": 15,
+      "avg_progress_score": 0.7146,
+      "avg_progress_score_pct": 71.46,
+      "average_memory_length_tokens": 865.83,
+      "max_memory_length_tokens": 4302,
+      "average_task_time_sec": 152.41,
+      "min_k": 2,
+      "passrate_at_k": [
+        0.8,
+        0.65,
+        0.6111,
+        0.7,
+        1.0,
+        0.6667,
+        0.6667,
+        0.6667,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cummulative_passrate_at_k": [
+        0.8,
+        0.725,
+        0.6897,
+        0.6912,
+        0.7083,
+        0.7067,
+        0.7051,
+        0.7037,
+        0.7108,
+        0.7143,
+        0.7176,
+        0.7209
+      ],
+      "sj_telemetry": null
+    }
+  },
+  "paired_vs_sj_v042_hybrid": {
+    "memoryarena_bm25": {
+      "subtasks_sj_only_b": 2,
+      "subtasks_other_only_c": 6,
+      "subtask_mcnemar_p": 0.289062,
+      "papers_sj_only_b": 1,
+      "papers_other_only_c": 1,
+      "paper_mcnemar_p": 1.0
+    },
+    "memoryarena_dense_rag": {
+      "subtasks_sj_only_b": 2,
+      "subtasks_other_only_c": 6,
+      "subtask_mcnemar_p": 0.289062,
+      "papers_sj_only_b": 1,
+      "papers_other_only_c": 1,
+      "paper_mcnemar_p": 1.0
+    },
+    "memoryarena_long_context": {
+      "subtasks_sj_only_b": 4,
+      "subtasks_other_only_c": 9,
+      "subtask_mcnemar_p": 0.266846,
+      "papers_sj_only_b": 1,
+      "papers_other_only_c": 1,
+      "paper_mcnemar_p": 1.0
+    }
+  }
+}

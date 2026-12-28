@@ -1,0 +1,89 @@
+{
+  "tag": "canonical_gpt4o_full10_chrono_n100",
+  "release": "v0.4.2",
+  "commit": "270729da54d2c2a1da30f01a261fef2917d7dddd",
+  "arm": "sj_v042_session_full_top10",
+  "reader_model": "openai/gpt-4o-2024-08-06",
+  "judge_model": "openai/gpt-4o-2024-08-06",
+  "n_total": 100,
+  "overall": {
+    "correct": 73,
+    "total": 100,
+    "accuracy_pct": 73.0,
+    "wilson_ci95_pct": [
+      63.57,
+      80.73
+    ]
+  },
+  "answerable": {
+    "correct": 68,
+    "total": 94,
+    "accuracy_pct": 72.34,
+    "wilson_ci95_pct": [
+      62.56,
+      80.37
+    ]
+  },
+  "abstention": {
+    "correct": 5,
+    "total": 6,
+    "accuracy_pct": 83.33
+  },
+  "by_category_answerable": {
+    "single-session-user": {
+      "correct": 13,
+      "total": 13,
+      "accuracy_pct": 100.0,
+      "all_gold_pct": 100.0
+    },
+    "single-session-assistant": {
+      "correct": 11,
+      "total": 11,
+      "accuracy_pct": 100.0,
+      "all_gold_pct": 100.0
+    },
+    "single-session-preference": {
+      "correct": 2,
+      "total": 6,
+      "accuracy_pct": 33.33,
+      "all_gold_pct": 83.33
+    },
+    "multi-session": {
+      "correct": 9,
+      "total": 24,
+      "accuracy_pct": 37.5,
+      "all_gold_pct": 79.17
+    },
+    "temporal-reasoning": {
+      "correct": 19,
+      "total": 25,
+      "accuracy_pct": 76.0,
+      "all_gold_pct": 92.0
+    },
+    "knowledge-update": {
+      "correct": 14,
+      "total": 15,
+      "accuracy_pct": 93.33,
+      "all_gold_pct": 100.0
+    }
+  },
+  "xray_misses": {
+    "total_misses": 27,
+    "retrieval_misses": 6,
+    "synthesis_or_packing_misses": 20,
+    "abstention_misses": 1
+  },
+  "efficiency": {
+    "mean_context_chars": 124177.9,
+    "truncated_count": 0,
+    "mean_prompt_tokens": 26461.4,
+    "p50_prompt_tokens": 26954,
+    "mean_completion_tokens": 54.5,
+    "mean_reasoning_tokens": 0.0,
+    "mean_search_ms": 11.353,
+    "mean_reader_wall_ms": 2297.1,
+    "reader_cost_usd": 6.2877,
+    "judge_cost_usd": 0.0522,
+    "total_cost_usd": 6.3399
+  }
+}

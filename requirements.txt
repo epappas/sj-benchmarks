@@ -1,0 +1,5 @@
+# Only needed to re-run evaluation harnesses (scripts/verify_results.py requires Python stdlib only)
+numpy>=1.26
+rank-bm25>=0.2.2
+requests>=2.31
+tiktoken>=0.7

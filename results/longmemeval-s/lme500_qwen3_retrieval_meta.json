@@ -1,0 +1,13 @@
+{
+  "release": "v0.4.2",
+  "embed_model": "qwen3-embedding:0.6b",
+  "embed_dim": 1024,
+  "n_total": 500,
+  "n_answerable": 470,
+  "default_16mib_refusals": "0/500",
+  "mean_search_ms": 12.229,
+  "p50_search_ms": 12.205,
+  "all_gold_top10": "444/470 (94.47%)",
+  "all_gold_top15": "458/470 (97.45%)",
+  "all_gold_top20": "462/470 (98.30%)"
+}

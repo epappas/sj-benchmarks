@@ -1,0 +1,109 @@
+{
+  "tag": "lme100_qwen3_mr20_nano_mini",
+  "release": "v0.4.2",
+  "commit": "270729da54d2c2a1da30f01a261fef2917d7dddd",
+  "arm": "sj_v042_qwen3_mapreduce_top20",
+  "reader_model": "openai/gpt-5-nano->openai/gpt-5-mini",
+  "judge_model": "openai/gpt-4o-2024-08-06",
+  "n_total": 100,
+  "overall": {
+    "correct": 49,
+    "total": 100,
+    "accuracy_pct": 49.0,
+    "wilson_ci95_pct": [
+      39.42,
+      58.65
+    ]
+  },
+  "answerable": {
+    "correct": 43,
+    "total": 94,
+    "accuracy_pct": 45.74,
+    "wilson_ci95_pct": [
+      36.04,
+      55.78
+    ]
+  },
+  "abstention": {
+    "correct": 6,
+    "total": 6,
+    "accuracy_pct": 100.0
+  },
+  "by_category_answerable": {
+    "single-session-user": {
+      "correct": 6,
+      "total": 13,
+      "accuracy_pct": 46.15,
+      "all_gold_pct": 100.0
+    },
+    "single-session-assistant": {
+      "correct": 6,
+      "total": 11,
+      "accuracy_pct": 54.55,
+      "all_gold_pct": 100.0
+    },
+    "single-session-preference": {
+      "correct": 2,
+      "total": 6,
+      "accuracy_pct": 33.33,
+      "all_gold_pct": 100.0
+    },
+    "multi-session": {
+      "correct": 9,
+      "total": 24,
+      "accuracy_pct": 37.5,
+      "all_gold_pct": 95.83
+    },
+    "temporal-reasoning": {
+      "correct": 9,
+      "total": 25,
+      "accuracy_pct": 36.0,
+      "all_gold_pct": 100.0
+    },
+    "knowledge-update": {
+      "correct": 11,
+      "total": 15,
+      "accuracy_pct": 73.33,
+      "all_gold_pct": 100.0
+    }
+  },
+  "xray_misses": {
+    "total_misses": 51,
+    "retrieval_misses": 1,
+    "synthesis_or_packing_misses": 50,
+    "abstention_misses": 0
+  },
+  "efficiency": {
+    "mean_context_chars": 4472.8,
+    "truncated_count": 0,
+    "mean_prompt_tokens": 1405.8,
+    "p50_prompt_tokens": 1404,
+    "mean_completion_tokens": 425.1,
+    "mean_reasoning_tokens": 330.2,
+    "mean_search_ms": 12.282,
+    "mean_reader_wall_ms": 8519.3,
+    "reader_cost_usd": 0.434,
+    "judge_cost_usd": 0.0531,
+    "total_cost_usd": 0.4871
+  },
+  "mapreduce_meta": {
+    "top_k": 20,
+    "shard_size": 5,
+    "mean_map_prompt_tokens": 53403.0,
+    "sum_map_cost_usd": 0.3138,
+    "sum_reduce_cost_usd": 0.1202,
+    "retrieval_meta": {
+      "release": "v0.4.2",
+      "embed_model": "qwen3-embedding:0.6b",
+      "embed_dim": 1024,
+      "n_total": 100,
+      "n_answerable": 94,
+      "default_16mib_refusals": "0/100",
+      "mean_search_ms": 12.282,
+      "p50_search_ms": 12.302,
+      "all_gold_top10": "90/94 (95.74%)",
+      "all_gold_top15": "92/94 (97.87%)",
+      "all_gold_top20": "93/94 (98.94%)"
+    }
+  }
+}

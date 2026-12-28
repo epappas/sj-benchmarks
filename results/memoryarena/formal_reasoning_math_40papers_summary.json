@@ -1,0 +1,110 @@
+{
+  "tag": "memoryarena_math40_lean2arm_v2",
+  "benchmark": "ZexueHe/memoryarena (formal_reasoning_math, split=test, 40 papers, 354 subtasks)",
+  "release": "v0.4.2",
+  "commit": "270729da54d2c2a1da30f01a261fef2917d7dddd",
+  "agent_model": "openai/gpt-5-mini",
+  "judge_model": "openai/gpt-4o-2024-08-06",
+  "arms": {
+    "sj_v042_stateful_v2": {
+      "papers_evaluated": 40,
+      "total_subtasks": 354,
+      "subtask_correct": 119,
+      "micro_subtask_accuracy_pct": 33.62,
+      "micro_wilson_ci95_pct": [
+        28.89,
+        38.69
+      ],
+      "deep_chain_k5plus_pct": 28.06,
+      "deep_chain_k5plus_hits": "55/196",
+      "overall_average_passrate": 0.275,
+      "overall_average_passrate_pct": 27.5,
+      "papers_correct": 11,
+      "avg_progress_score": 0.3588,
+      "avg_progress_score_pct": 35.88,
+      "average_memory_length_tokens": 2136.8,
+      "max_memory_length_tokens": 2827,
+      "average_task_time_sec": 102.51,
+      "total_cost_usd": 1.9395,
+      "passrate_at_k": [
+        0.35,
+        0.6,
+        0.359,
+        0.3077,
+        0.4211,
+        0.3143,
+        0.2258,
+        0.32,
+        0.2,
+        0.2667,
+        0.0833,
+        0.25,
+        0.3333,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sj_telemetry": {
+        "hybrid_recalls": 314,
+        "lexical_fallback_recalls": 0,
+        "symbol_hits": 66,
+        "background_adds": 112,
+        "mean_remember_ms": 432.51,
+        "mean_recall_ms": 173.55
+      }
+    },
+    "memoryarena_dense_rag": {
+      "papers_evaluated": 40,
+      "total_subtasks": 354,
+      "subtask_correct": 105,
+      "micro_subtask_accuracy_pct": 29.66,
+      "micro_wilson_ci95_pct": [
+        25.14,
+        34.62
+      ],
+      "deep_chain_k5plus_pct": 23.98,
+      "deep_chain_k5plus_hits": "47/196",
+      "overall_average_passrate": 0.25,
+      "overall_average_passrate_pct": 25.0,
+      "papers_correct": 10,
+      "avg_progress_score": 0.3234,
+      "avg_progress_score_pct": 32.34,
+      "average_memory_length_tokens": 1775.77,
+      "max_memory_length_tokens": 5005,
+      "average_task_time_sec": 91.42,
+      "total_cost_usd": 1.9968,
+      "passrate_at_k": [
+        0.325,
+        0.425,
+        0.4615,
+        0.2564,
+        0.3421,
+        0.2286,
+        0.2903,
+        0.28,
+        0.15,
+        0.2,
+        0.1667,
+        0.125,
+        0.1667,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sj_telemetry": null
+    }
+  },
+  "paired_vs_sj_v042_stateful_v2": {
+    "memoryarena_dense_rag": {
+      "subtasks_sj_only_b": 29,
+      "subtasks_other_only_c": 15,
+      "subtask_mcnemar_p": 0.048767,
+      "deep_k5plus_sj_only_b": 14,
+      "deep_k5plus_other_only_c": 6,
+      "deep_k5plus_mcnemar_p": 0.115318,
+      "papers_sj_only_b": 3,
+      "papers_other_only_c": 2,
+      "paper_mcnemar_p": 1.0
+    }
+  }
+}

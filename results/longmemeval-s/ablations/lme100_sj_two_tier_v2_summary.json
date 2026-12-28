@@ -1,0 +1,109 @@
+{
+  "tag": "lme100_sj_two_tier_v2",
+  "release": "v0.4.2",
+  "commit": "270729da54d2c2a1da30f01a261fef2917d7dddd",
+  "arm": "sj_v042_two_tier",
+  "reader_model": "openai/gpt-5-mini",
+  "judge_model": "openai/gpt-4o-2024-08-06",
+  "n_total": 100,
+  "overall": {
+    "correct": 58,
+    "total": 100,
+    "accuracy_pct": 58.0,
+    "wilson_ci95_pct": [
+      48.21,
+      67.2
+    ]
+  },
+  "answerable": {
+    "correct": 53,
+    "total": 94,
+    "accuracy_pct": 56.38,
+    "wilson_ci95_pct": [
+      46.3,
+      65.96
+    ]
+  },
+  "abstention": {
+    "correct": 5,
+    "total": 6,
+    "accuracy_pct": 83.33
+  },
+  "by_category_answerable": {
+    "single-session-user": {
+      "correct": 10,
+      "total": 13,
+      "accuracy_pct": 76.92,
+      "all_gold_pct": 100.0
+    },
+    "single-session-assistant": {
+      "correct": 7,
+      "total": 11,
+      "accuracy_pct": 63.64,
+      "all_gold_pct": 81.82
+    },
+    "single-session-preference": {
+      "correct": 1,
+      "total": 6,
+      "accuracy_pct": 16.67,
+      "all_gold_pct": 100.0
+    },
+    "multi-session": {
+      "correct": 10,
+      "total": 24,
+      "accuracy_pct": 41.67,
+      "all_gold_pct": 87.5
+    },
+    "temporal-reasoning": {
+      "correct": 16,
+      "total": 25,
+      "accuracy_pct": 64.0,
+      "all_gold_pct": 96.0
+    },
+    "knowledge-update": {
+      "correct": 9,
+      "total": 15,
+      "accuracy_pct": 60.0,
+      "all_gold_pct": 100.0
+    }
+  },
+  "xray_misses": {
+    "total_misses": 42,
+    "retrieval_misses": 5,
+    "synthesis_or_packing_misses": 36,
+    "abstention_misses": 1
+  },
+  "efficiency": {
+    "mean_context_chars": 19409.0,
+    "truncated_count": 0,
+    "mean_prompt_tokens": 21564.0,
+    "p50_prompt_tokens": 23778,
+    "mean_completion_tokens": 1005.4,
+    "mean_reasoning_tokens": 829.4,
+    "mean_search_ms": 15.395,
+    "mean_reader_wall_ms": 10216.1,
+    "reader_cost_usd": 0.7276,
+    "judge_cost_usd": 0.0566,
+    "total_cost_usd": 0.7841
+  },
+  "two_tier_telemetry": {
+    "questions_using_tier2_fetch": 74,
+    "tier2_fetch_rate_pct": 74.0,
+    "mean_sessions_fetched_per_q": 2.75,
+    "retrieval_meta": {
+      "release": "v0.4.2",
+      "commit": "270729da54d2c2a1da30f01a261fef2917d7dddd",
+      "embed_model": "qwen3-embedding:0.6b",
+      "embed_dim": 1024,
+      "n_total": 100,
+      "n_answerable": 94,
+      "default_16mib_refusals": "0/100",
+      "mean_search_ms": 15.395,
+      "p50_search_ms": 15.329,
+      "all_gold_tier1_claims_pct": 87.23,
+      "all_gold_top15_sessions_pct": 79.79,
+      "all_gold_union_pct": 93.62,
+      "mean_tier1_claims_per_q": 54.1
+    }
+  }
+}
