@@ -1,18 +1,19 @@
 # SpaceJar — Public Benchmark Suite, Verified Receipts & Prebuilt Binaries
 
-**Evaluated Engine:** SpaceJar `v0.4.2` (`270729da54d2c2a1da30f01a261fef2917d7dddd`)
+**Evaluated Engine:** SpaceJar `v0.4.3` (`a247c5de90630606fdd68608979638e7f4f8a4ec`, LongMemEval-V2 Small) & `v0.4.2` (`270729da54d2c2a1da30f01a261fef2917d7dddd`, LongMemEval-S & MemoryArena)
 **Prebuilt Evaluation Binaries:** SpaceJar `v0.4.3` (`a247c5de90630606fdd68608979638e7f4f8a4ec`, Apache-2.0 — see [Releases](https://github.com/epappas/sj-benchmarks/releases/tag/v0.4.3))
-**Scope:** Local-first grounded graph & memory store (Store Format 3 / Codec 5, single local directory, zero background daemon required for local CLI/MCP use, `$0.00` ingest LLM cost, 100% SHA-256 byte-exact evidence provenance).
+**Scope:** Local-first grounded graph & memory store (Store Format 3 / Codec 5, single local directory, zero background daemon required for local CLI/MCP use, 100% SHA-256 byte-exact evidence provenance).
 **Companion Full Report:** [docs/benchmarks.md](docs/benchmarks.md) (C1–C8 capability matrix across 9 self-hosted systems, `100k × 1,536d` exact vector scale, `2WikiMultiHopQA` `12,576` Qs, QEMU/KVM + LazyFS crash durability, and Agent DX).
 
-> **Version & Source Scope Note:** All canonical cloud-LLM benchmark receipts in `results/` were executed on unmodified shipped `v0.4.2` (`270729da`). The public prebuilt binaries attached to this repository's [`v0.4.3` release](https://github.com/epappas/sj-benchmarks/releases/tag/v0.4.3) (`a247c5de`) keep the identical core storage, indexing, and retrieval engine while adding native `<= 4,096`-byte UTF-8 word-boundary lexical bounding and punctuation-only hybrid recall inside `sjctl recall` (removing the client-side long-query truncation workaround used during the `v0.4.2` MemoryArena run). The SpaceJar engine source repository remains private while this public companion repository provides full raw predictions, judge verdicts, evaluation harnesses, SHA-256 manifests, and prebuilt Linux binaries for independent verification.
+> **Version & Source Scope Note:** `LongMemEval-V2 (Small)` (`451 / 451`, 2 operating points, `+8.3175` LAFS Gain) was evaluated directly on shipped `v0.4.3` (`a247c5de`). Earlier canonical `LongMemEval-S` and `ZexueHe/MemoryArena` receipts in `results/` were executed on unmodified shipped `v0.4.2` (`270729da`); `v0.4.3` preserves the identical core storage, indexing, and retrieval engine while adding native `<= 4,096`-byte UTF-8 word-boundary lexical bounding and punctuation-only hybrid recall inside `sjctl recall`. The SpaceJar engine source repository remains private while this public companion repository provides full raw receipts, evaluation harnesses, SHA-256 manifests, and prebuilt Linux binaries for independent verification.
 
 ---
 
-## 1. Headline Leaderboard Scorecard (`v0.4.2`, Commit `270729da`)
+## 1. Headline Leaderboard Scorecard (`v0.4.3` & `v0.4.2`)
 
-| Benchmark | Split & Scope | Agent / Reader & Judge | SpaceJar `v0.4.2` Result | Primary Comparison | Cost, Latency & Significance |
+| Benchmark | Split & Scope | Agent / Reader & Judge | SpaceJar Result | Primary Comparison | Cost, Latency & Significance |
 | --- | --- | --- | --- | --- | --- |
+| **LongMemEval-V2 (Small)** (`v0.4.3`, Official Harness) | **`451 / 451`** (`240` web + `211` enterprise, `200` shared trajectories, 2 operating points) | Unmodified `qwen/qwen3.5-9b` (`reasoning=medium`, `temp=0.6`, `top_p=0.95`, `top_k=20`, `20k` max tok) / `openai/gpt-5.2` (`medium`) | **`fast`: `57.87%` @ `0.436s`** (p50 `0.220s` web / `0.225s` ent); **`verified`: `67.63%` @ `10.832s`** (`78.12%` abs); **Official 2-Point LAFS Gain = `+8.3175`** (`64.0823` vs `55.7648` ref) | **`2.95×`** higher LAFS Gain than `#1` `AgentRunbook-C v2 Online` (`+2.823`, live leaderboard as of `2026-12-29`); `7.6×` `Perpetual Recall V3` (`+1.096`); `25.8×` `OPS-Agentic-Memory-v1` (`+0.322`); knocks `AgentRunbook-R` (`58.6% @ 26.9s`) off the Pareto frontier | **`$0.00` ingest API** (local `qwen3-embedding:4b` + `qwen3.5:9b` notes); `$1.74` OP1 + `$2.71` OP2 eval spend; `0/902` truncated (`0/902` empty in full release archive); passes `tests/test_query_privacy.py` (`7/7`) and official `step_1` + `step_2` validators |
 | **LongMemEval-S** (Canonical Full) | **`500 / 500`** (`470` answerable + `30` abstention) | `openai/gpt-5-mini` (`reasoning=high`, chrono top-15) / verbatim `openai/gpt-4o-2024-08-06` (`temp=0`, 100% LLM-judged, zero regex) | **`91.80%`** (`459/500`, 95% Wilson CI `[89.06%, 93.90%]`); **`97.45%`** all-gold `@15` (`98.30%` `@20`) | vs SJ `v0.4.2` `nomic` `89.60%` (`448/500`, `gpt-5-mini`); vs published `Mastra OM` `94.87%` (`gpt-5-mini`, heavy ingest LLM — within `3.07 pp` at `$0` ingest LLM) | **`$0.00` ingest LLM** (local `qwen3-embedding:0.6b`); **`$6.44`** eval spend; **`12.25 ms`** mean / **`12.21 ms`** p50 search; `0/500` 16 MiB refusals; `39,057` mean prompt tok (`~66%` below ~115k full-context); paired McNemar vs `nomic` `+2.20 pp` (`b=23/c=12`, two-sided `p=0.0895`) |
 | **LongMemEval-S** (`gpt-4o` Reader Control) | Stratified `n = 100` (`seed=42`, `94` ans + `6` abs) | `openai/gpt-4o-2024-08-06` (`temp=0`, chrono top-10, `nomic-embed-text`) / verbatim `openai/gpt-4o-2024-08-06` judge | **`73.00%`** (`73/100`, 95% Wilson CI `[63.57%, 80.73%]`) | vs published `gpt-4o` Full-Context `60.6%`, `Zep` `71.2%` (`gpt-4o`), and `Mastra OM` `84.23%` (`gpt-4o`, heavy ingest LLM) | **`$0.00` ingest LLM**; `$6.34` eval spend; `11.35 ms` warm search |
 | **ZexueHe/MemoryArena** (`formal_reasoning_math`) | **`40 / 40` papers**, **`354` chained subtasks** (up to `16` steps) | `openai/gpt-5-mini` (`reasoning=low`) / verbatim `MathEnvironment.judge` on `openai/gpt-4o-2024-08-06` (`temp=0`) | **`33.62%`** micro (`119/354`), **`28.06%`** deep `k>=5`, **`35.88%`** macro progress, **`27.50%`** paper passrate (`11/40`) | vs verbatim `memoryarena_dense_rag` (identical `qwen3-embedding:0.6b`, `top_k=3`): `29.66%` micro (`105/354`), `23.98%` deep `k>=5`, `32.34%` progress, `25.00%` passrate (`10/40`) | **`+3.95 pp` micro (`14/354`) — exact paired McNemar `p = 0.0488`** (`b=29/c=15`); **`-43.5%` peak memory** (`2,827` vs `5,005` max tok); cheaper (`$1.94` vs `$2.00`); `314/314` hybrid (`0` fallback), `173.6 ms` mean recall |
@@ -32,7 +33,8 @@ sha256sum -c SHA256SUMS.results
 python3 scripts/verify_results.py
 ```
 
-`scripts/verify_results.py` independently recomputes from the raw JSONL files:
+`scripts/verify_results.py` independently recomputes from the committed receipt files (`results/longmemeval-v2-small/` aggregated JSONs and `results/{longmemeval-s,memoryarena}/` raw JSONLs; full `902`-row LME-V2 `per_question.jsonl` logs are attached to [Release `v0.4.3`](https://github.com/epappas/sj-benchmarks/releases/tag/v0.4.3)):
+- Full `451/451` **LongMemEval-V2 (Small)** (`v0.4.3`) weighted domain metrics (`fast` `57.87% @ 0.436s`, `verified` `67.63% @ 10.832s`), all 4 categories, `Non-Abs`/`Abs`, shared haystack parity, zero truncation, single-point LAFS gains, and the exact 2-point log-latency **LAFS** integral (`64.0823` vs `55.7648` reference -> **`+8.3175` LAFS Gain**)
 - Full `500/500` LongMemEval-S accuracy (`459/500 = 91.80%`), Wilson 95% CI, per-category breakdown, `97.45%` all-gold `@15`, and exact paired McNemar vs Option A `nomic` (`448/500 = 89.60%`, `b=23/c=12`, `p = 0.0895`)
 - `gpt-4o` reader control (`n = 100`, `73/100 = 73.00%`) and negative `gpt-5-nano` ablations (`58.00%`, `49.00%`)
 - Full `40/40` `ZexueHe/MemoryArena` `formal_reasoning_math` micro accuracy (`119/354 = 33.62%` vs `105/354 = 29.66%`), exact paired McNemar (`b=29/c=15`, `p = 0.0488`), deep `k >= 5` (`28.06%` vs `23.98%`), chain-depth buckets, and `-43.5%` peak memory reduction (`2,827` vs `5,005` max tokens)
@@ -52,7 +54,8 @@ Prebuilt Apache-2.0 binaries for `v0.4.3` (`a247c5de90630606fdd68608979638e7f4f8
 | `SHA256SUMS` | Checksum for x86-64 CPU tarball | `107` | Matches tarball above |
 | `sj-gpu-0.4.3-aarch64-unknown-linux-gnu.tar.gz` | Linux `aarch64` GPU (`sjctl`, `sjd-gpu`, `sj-cugraph-worker`, profiles, `LICENSE`, `BUILD-INFO`) | `44,537,405` | `a08fcec4fe643fd0229da80e036476932baa4314f67bbc58e6010477bfd8f3c4` |
 | `SHA256SUMS.gpu` | Checksum for ARM64 GPU tarball | `112` | Matches tarball above |
-| `sj-0.4.2-public-benchmark-results.tar.gz` | Deterministic archive of this repository's `README.md`, `docs/`, `scripts/`, `results/`, `SHA256SUMS.results` | see `SHA256SUMS.benchmarks` | Verified in release `SHA256SUMS.benchmarks` |
+| `sj-0.4.2-public-benchmark-results.tar.gz` | Deterministic archive of `v0.4.2` `LongMemEval-S` & `MemoryArena` receipts | see `SHA256SUMS.benchmarks` | Verified in release `SHA256SUMS.benchmarks` |
+| `sj-0.4.3-longmemeval-v2-small-submission.tar.gz` | Official validated 2-point `LongMemEval-V2 Small` submission tarball (`spacejar_v043.tar.gz` renamed for release; includes all `902` raw `per_question.jsonl` rows, `run_args.json`, `runtime_inputs/`, `SYSTEM_DESCRIPTION.md`, `spacejar_memory.py`) | `27 MB` | Verified in release `SHA256SUMS.lmev2` |
 
 ### Download, Verify & Run on Linux x86-64
 
@@ -86,18 +89,25 @@ python3 scripts/memoryarena/run_memoryarena.py \
 
 ```mermaid
 flowchart TD
-    subgraph CORE["Unmodified SpaceJar v0.4.2 Binary (270729da)"]
+    subgraph CORE["Unmodified SpaceJar Binary (v0.4.2 270729da / v0.4.3 a247c5de)"]
         EVID["Content-Addressed Evidence Store (SHA-256 Verbatim Bytes)"]
-        LEDGER["Append-Only Format-3 Claim Ledger"]
+        LEDGER["Append-Only Format-3 Claim & Structural Graph Ledger"]
         BM25["Native Tantivy BM25 Index"]
-        VEC["Replaceable Vector Index (qwen3-embedding:0.6b, 1024-dim, $0 local)"]
-        HYB["Deterministic Hybrid RRF Retrieval (12.2 ms p50)"]
+        VEC["Replaceable Vector Index (qwen3-embedding 0.6b/4b, $0 local)"]
+        HYB["Deterministic Hybrid RRF + Graph Traversal (sjd / sjd-gpu)"]
         EVID --> LEDGER
         BM25 --> HYB
         VEC --> HYB
     end
 
-    subgraph LME["LongMemEval-S (500/500 Conversational Memory)"]
+    subgraph LMEV2["LongMemEval-V2 Small (451/451 UI Agent Memory, v0.4.3)"]
+        V1["Trajectory Graph Ingest (State/Page/Note + NEXT_STATE/AT_URL)"] --> LEDGER
+        V1 --> VEC
+        HYB --> V2["OP1 fast (0.436s): 57.87% | OP2 verified (10.832s): 67.63%"]
+        V2 --> V3["Official 2-Point LAFS Gain = +8.3175 (2.95x vs #1)"]
+    end
+
+    subgraph LME["LongMemEval-S (500/500 Conversational Memory, v0.4.2)"]
         L1["Lossless Zero-LLM Session Ingest ($0)"] --> LEDGER
         L1 --> VEC
         HYB --> L2["Strict Per-Session First-Hit Dedup (Top-15)"]
@@ -105,7 +115,7 @@ flowchart TD
         L3 --> L4["openai/gpt-5-mini (high) -> 91.80% (459/500)"]
     end
 
-    subgraph MA["MemoryArena formal_reasoning_math (40/40 Papers, 354 Subtasks)"]
+    subgraph MA["MemoryArena formal_reasoning_math (40/40 Papers, 354 Subtasks, v0.4.2)"]
         M1["Official 2-Method API: add_chunk + wrap_user_prompt"] --> M2["Stateful Background Capture + Distillation ($0 LLM)"]
         M2 --> LEDGER
         M2 --> SYM["LaTeX & Proof Symbol Index (eqref, ref, label, Assumption, Lemma, Eq)"]
@@ -144,6 +154,16 @@ flowchart TD
 | **Deep (`11–16` steps)** | **`12`** | **`152`** | **`33.55%`** (`51/152`, `4` pass) | `28.95%` (`44/152`, `3` pass) | **`+4.61 pp`** |
 | **All Papers (`2–16` steps)** | **`40`** | **`354`** | **`33.62%`** (`119/354`, `11` pass) | `29.66%` (`105/354`, `10` pass) | **`+3.95 pp` (`p = 0.0488`)** |
 
+### 5.3 `xiaowu0162/LongMemEval-V2` Small (`451 / 451`, SpaceJar `v0.4.3`, Unmodified Official Harness)
+
+Evaluated over ONE shared persisted SpaceJar Format-3 store per domain (`web`: `100` trajs / `1,737` states / `237` notes / `144` pages; `enterprise`: `100` trajs / `3,358` states / `260` notes / `426` pages; local `qwen3-embedding:4b` `2560d` + local `qwen3.5:9b` JSON-constrained note distillation, `$0.00` ingest API spend). Both operating points ran unmodified `evaluation/harness.py` (`qwen/qwen3.5-9b` official reader, `openai/gpt-5.2` official judge) and passed `tests/test_query_privacy.py` (`7/7`) and both official leaderboard validators (`step_1` + `step_2`). Full single-file backend: [`scripts/longmemeval-v2/spacejar_memory.py`](scripts/longmemeval-v2/spacejar_memory.py); full system card with exact `--memory-config-path` parameter overrides for both operating points: [`results/longmemeval-v2-small/SYSTEM_DESCRIPTION.md`](results/longmemeval-v2-small/SYSTEM_DESCRIPTION.md); official validated submission archive (`spacejar_v043.tar.gz`, published on [Release `v0.4.3`](https://github.com/epappas/sj-benchmarks/releases/tag/v0.4.3) as `sj-0.4.3-longmemeval-v2-small-submission.tar.gz` with checksum in `SHA256SUMS.lmev2`, containing all `902` raw `per_question.jsonl` logs, `run_args.json`, and `runtime_inputs/`).
+
+| Operating Point | Overall (`n=451`) | Web (`n=240`) | Enterprise (`n=211`) | Non-Abs | Abs (Flawed-Premise) | Static | Dynamic | Procedure | Gotchas | Avg Latency (Web / Ent p50) | Single-Point LAFS Gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`fast`** (zero text-query LLM) | **`57.87%`** | `65.42%` | `49.29%` | `64.09%` | `42.19%` | `55.56%` | `59.06%` | `65.09%` | `41.38%` | **`0.436s`** (`0.220s` / `0.225s`) | **`+4.2696`** |
+| **`verified`** (`qwen3.5-flash` planner + audit) | **`67.63%`** | `72.50%` | `62.09%` | `63.47%` | **`78.12%`** | **`73.02%`** | **`66.93%`** | **`66.98%`** | `37.93%` | **`10.832s`** (`10.313s` / `11.474s`) | **`+5.2276`** |
+| **Combined 2-Point Frontier (`fast` + `verified`)** | — | — | — | — | — | — | — | — | — | `0.436s` & `10.832s` | **`+8.3175`** (`64.0823` vs `55.7648` ref) |
+
 ---
 
 ## 6. Honest Disclosures, Negative Ablations & Licensing
@@ -161,10 +181,13 @@ flowchart TD
 
 | Artifact / Model / Dataset | Pin / Exact Digest (SHA-256) |
 | --- | --- |
-| **Evaluated Release** | SpaceJar `v0.4.2` (`270729da54d2c2a1da30f01a261fef2917d7dddd`) |
+| **Evaluated Releases** | SpaceJar `v0.4.3` (`a247c5de90630606fdd68608979638e7f4f8a4ec`, `LongMemEval-V2 Small`) & `v0.4.2` (`270729da54d2c2a1da30f01a261fef2917d7dddd`, `LongMemEval-S` & `MemoryArena`) |
 | **Prebuilt Binaries Release** | SpaceJar `v0.4.3` (`a247c5de90630606fdd68608979638e7f4f8a4ec`) |
 | **Embedder (`qwen3-embedding:0.6b`)** | Ollama `1024d`, `32k` ctx, `sha256:ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d` |
 | **Embedder (`nomic-embed-text:latest`)** | Ollama `768d`, `sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f` |
+| **Embedder (`qwen3-embedding:4b`)** | Ollama `2560d`, `40k` ctx, `sha256:df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907` (`LongMemEval-V2 Small`) |
+| **Distill / Image-OCR (`qwen3.5:9b`)** | Ollama `sha256:56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90` (local `$0.00` ingest note distillation & 29/451 `query_image` OCR in `LongMemEval-V2 Small`) |
+| **Dataset: `LongMemEval-V2` Small (Apache-2.0)** | `xiaowu0162/longmemeval-v2` + upstream `xiaowu0162/LongMemEval-V2` (`2cc8c540bdb87fe6761629b585e727e1c4704520`), `451` Qs (`240` web + `211` enterprise), `200` shared trajectories |
 | **Dataset: `LongMemEval-S` (MIT)** | `xiaowu0162/longmemeval-cleaned` (`98d7416c24c778c2fee6e6f3006e7a073259d48f`), `longmemeval_s_cleaned.json` `sha256:d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442` |
 | **Dataset: `ZexueHe/memoryarena`** | HuggingFace `ZexueHe/memoryarena` (`da1a37c8b19280e18627ca01cf368195a5e1d92e`; `formal_reasoning_phys` test `20` papers / `86` subtasks; `formal_reasoning_math` test `40` papers / `354` subtasks; license unspecified upstream) |
 
@@ -172,16 +195,16 @@ flowchart TD
 
 ## 8. Citation
 
-> Pappas, E. (2026). *SpaceJar (`v0.4.2`): Local-First Grounded Graph and Memory Store — Canonical LongMemEval-S & MemoryArena Benchmark Card*. Evalon Labs. https://github.com/epappas/sj-benchmarks
+> Pappas, E. (2026). *SpaceJar (`v0.4.3` / `v0.4.2`): Local-First Grounded Graph and Memory Store — Public Benchmark Suite*. Evalon Labs. https://github.com/epappas/sj-benchmarks
 
 ```bibtex
-@software{pappas2026spacejar_v042,
+@software{pappas2026spacejar,
   author       = {Pappas, Evangelos},
-  title        = {{SpaceJar v0.4.2: Local-First Grounded Graph and Memory Store}},
+  title        = {{SpaceJar v0.4.3: Local-First Grounded Graph and Memory Store}},
   year         = {2026},
   month        = dec,
-  version      = {0.4.2},
+  version      = {0.4.3},
   url          = {https://github.com/epappas/sj-benchmarks},
-  note         = {Evaluated on commit 270729da54d2c2a1da30f01a261fef2917d7dddd; LongMemEval-S 500/500 = 91.80\% (\$0 ingest LLM), ZexueHe/MemoryArena formal\_reasoning\_math 40/40 = 33.62\% vs 29.66\% Dense RAG (McNemar p = 0.0488)}
+  note         = {LongMemEval-V2 Small 451/451 (v0.4.3 a247c5de): +8.3175 LAFS Gain (57.87\% @ 0.436s, 67.63\% @ 10.832s); LongMemEval-S 500/500 (v0.4.2 270729da): 91.80\% (\$0 ingest LLM); MemoryArena formal\_reasoning\_math 40/40: 33.62\% vs 29.66\% Dense RAG (p = 0.0488)}
 }
 ```

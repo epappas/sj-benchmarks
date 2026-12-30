@@ -1,0 +1,76 @@
+{
+  "submission_name": "spacejar_v043",
+  "method": "spacejar",
+  "tier": "small",
+  "generated_at_utc": "2026-12-29T22:14:55.663074+00:00",
+  "archive_name": "spacejar_v043.tar.gz",
+  "system_description_file": "SYSTEM_DESCRIPTION.md",
+  "code_file": "spacejar_memory.py",
+  "lafs": {
+    "tier": "small",
+    "t_min_seconds": 1.0,
+    "t_max_seconds": 200.0,
+    "floor_accuracy": 0.0,
+    "accuracy_unit": "percentage_points",
+    "reference_lafs": 55.76484693638005,
+    "submission_lafs": 64.0823462395944,
+    "lafs_gain": 8.317499303214348,
+    "reference_frontier": [
+      {
+        "name": "RAG: query -> slice + notes",
+        "accuracy": 51.0,
+        "latency_seconds": 0.2
+      },
+      {
+        "name": "AgentRunbook-R",
+        "accuracy": 58.6,
+        "latency_seconds": 26.9
+      },
+      {
+        "name": "AgentRunbook-C",
+        "accuracy": 74.9,
+        "latency_seconds": 108.3
+      }
+    ],
+    "submission_frontier": [
+      {
+        "name": "RAG: query -> slice + notes",
+        "accuracy": 51.0,
+        "latency_seconds": 0.2
+      },
+      {
+        "name": "fast",
+        "accuracy": 57.87139689578714,
+        "latency_seconds": 0.4360846497936478
+      },
+      {
+        "name": "verified",
+        "accuracy": 67.62749445676275,
+        "latency_seconds": 10.832461477245179
+      },
+      {
+        "name": "AgentRunbook-C",
+        "accuracy": 74.9,
+        "latency_seconds": 108.3
+      }
+    ]
+  },
+  "operating_points": [
+    {
+      "name": "fast",
+      "metric_overview_file": "operating_points/fast/metric_overview.json",
+      "overall_full_set": 0.5787139689578714,
+      "memory_query_avg_seconds": 0.4360846497936478,
+      "lafs_accuracy_percentage_points": 57.87139689578714,
+      "lafs_latency_seconds": 0.4360846497936478
+    },
+    {
+      "name": "verified",
+      "metric_overview_file": "operating_points/verified/metric_overview.json",
+      "overall_full_set": 0.6762749445676275,
+      "memory_query_avg_seconds": 10.832461477245179,
+      "lafs_accuracy_percentage_points": 67.62749445676275,
+      "lafs_latency_seconds": 10.832461477245179
+    }
+  ]
+}

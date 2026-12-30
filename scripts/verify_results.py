@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Zero-dependency independent verifier for SpaceJar public benchmark receipts.
 
-Verifies SHA256SUMS.results and recomputes all headline LongMemEval-S and
-ZexueHe/MemoryArena metrics (accuracy, Wilson 95% CI, per-category breakdowns,
-chain-depth buckets, peak memory tokens, and exact two-sided paired McNemar p-values)
-directly from the committed raw JSONL files.
+Verifies SHA256SUMS.results and recomputes all headline LongMemEval-S,
+LongMemEval-V2 (Small), and ZexueHe/MemoryArena metrics (accuracy, Wilson 95% CI,
+per-category breakdowns, exact log-latency LAFS frontier integrals, chain-depth
+buckets, peak memory tokens, and exact two-sided paired McNemar p-values)
+directly from the committed receipt files.
 """
 from __future__ import annotations
 
@@ -211,9 +212,160 @@ def verify_memoryarena() -> None:
     print("[OK] MemoryArena formal_reasoning_phys (20/20, 86 subtasks, 4/4 arms verified): 15/20 = 75.00% passrate tie (SJ 57/86, BM25 61/86, DenseRAG 61/86, LongCtx 62/86; redacted clean)")
 
 
+def compute_lafs_exact(
+    frontier: list[tuple[float, float]],
+    t_min: float = 1.0,
+    t_max: float = 200.0,
+) -> float:
+    """Exact log-latency normalized frontier integral over [t_min, t_max]."""
+    pts = sorted(frontier, key=lambda x: (x[0], -x[1]))
+    # Monotone upper hull (Pareto envelope)
+    env: list[tuple[float, float]] = []
+    best = 0.0
+    for lat, acc in pts:
+        if acc > best:
+            best = acc
+            if env and abs(env[-1][0] - lat) < 1e-12:
+                env[-1] = (lat, acc)
+            else:
+                env.append((lat, acc))
+    # Integrate piecewise-constant step function over [t_min, t_max] in log(t)
+    cur_t = t_min
+    cur_acc = 0.0
+    for lat, acc in env:
+        if lat <= t_min:
+            cur_acc = max(cur_acc, acc)
+    area = 0.0
+    for lat, acc in env:
+        if lat <= t_min:
+            continue
+        if lat >= t_max:
+            break
+        if acc > cur_acc:
+            area += cur_acc * (math.log(lat) - math.log(cur_t))
+            cur_t = lat
+            cur_acc = acc
+    area += cur_acc * (math.log(t_max) - math.log(cur_t))
+    return area / (math.log(t_max) - math.log(t_min))
+
+
+def verify_longmemeval_v2() -> None:
+    base = ROOT / "results/longmemeval-v2-small"
+    overview = json.loads((base / "submission_overview.json").read_text(encoding="utf-8"))
+    assert overview["method"] == "spacejar" and overview["tier"] == "small"
+    lafs_obj = overview["lafs"]
+    assert lafs_obj["t_min_seconds"] == 1.0 and lafs_obj["t_max_seconds"] == 200.0
+
+    ref_frontier = [
+        (float(pt["latency_seconds"]), float(pt["accuracy"]))
+        for pt in lafs_obj["reference_frontier"]
+    ]
+    assert ref_frontier == [(0.2, 51.0), (26.9, 58.6), (108.3, 74.9)], ref_frontier
+    ref_lafs = compute_lafs_exact(ref_frontier, t_min=lafs_obj["t_min_seconds"], t_max=lafs_obj["t_max_seconds"])
+    assert abs(ref_lafs - lafs_obj["reference_lafs"]) < 1e-6, (ref_lafs, lafs_obj["reference_lafs"])
+
+    op_points: list[tuple[float, float]] = []
+    haystacks_by_domain: dict[str, list[str]] = {}
+    expected_ops = {
+        "fast": {
+            "overall": 0.5787139689578714,
+            "non_abs": 207 / 323,
+            "abs": 54 / 128,
+            "static": 105 / 189,
+            "dynamic": 75 / 127,
+            "procedure": 69 / 106,
+            "gotchas": 12 / 29,
+            "avg_lat": 0.4360846497936478,
+            "single_lafs_gain": 4.269564237348511,
+        },
+        "verified": {
+            "overall": 0.6762749445676275,
+            "non_abs": 205 / 323,
+            "abs": 100 / 128,
+            "static": 138 / 189,
+            "dynamic": 85 / 127,
+            "procedure": 71 / 106,
+            "gotchas": 11 / 29,
+            "avg_lat": 10.832461477245179,
+            "single_lafs_gain": 5.227569592487427,
+        },
+    }
+    ov_ops_by_name = {op["name"]: op for op in overview["operating_points"]}
+    assert set(ov_ops_by_name) == set(expected_ops)
+
+    computed_summary: dict[str, tuple[float, float, float]] = {}
+    for op_name, exp in expected_ops.items():
+        op_dir = base / op_name
+        w = json.loads((op_dir / "web_aggregated_metrics.json").read_text(encoding="utf-8"))
+        e = json.loads((op_dir / "enterprise_aggregated_metrics.json").read_text(encoding="utf-8"))
+        mo = json.loads((op_dir / "metric_overview.json").read_text(encoding="utf-8"))
+
+        wn, en = w["overall"]["count_all_questions"], e["overall"]["count_all_questions"]
+        assert (wn, en) == (240, 211), (op_name, wn, en)
+        for dom_name, d_obj in (("web", w), ("enterprise", e)):
+            assert d_obj["shared_haystack"] is True
+            hids = d_obj["shared_haystack_ids"]
+            assert len(hids) == 100
+            if dom_name in haystacks_by_domain:
+                assert haystacks_by_domain[dom_name] == hids, f"Haystack mismatch across OPs for {dom_name}"
+            else:
+                haystacks_by_domain[dom_name] = hids
+            assert d_obj["memory_context"]["num_truncated_sequences"] == 0
+
+        comb_acc = (w["overall"]["overall_full_set"] * wn + e["overall"]["overall_full_set"] * en) / (wn + en)
+        comb_non_abs = (
+            w["overall"]["overall_non_abstention_only"] * w["overall"]["count_non_abstention"]
+            + e["overall"]["overall_non_abstention_only"] * e["overall"]["count_non_abstention"]
+        ) / (w["overall"]["count_non_abstention"] + e["overall"]["count_non_abstention"])
+        comb_abs = (
+            w["overall"]["overall_abstention_only"] * w["overall"]["count_abstention"]
+            + e["overall"]["overall_abstention_only"] * e["overall"]["count_abstention"]
+        ) / (w["overall"]["count_abstention"] + e["overall"]["count_abstention"])
+        comb_lat = (w["memory_query"]["avg_seconds"] * wn + e["memory_query"]["avg_seconds"] * en) / (wn + en)
+
+        # Verify all 4 category accuracies (combined static/dynamic/procedure + non-abs gotchas)
+        for cat in ("static", "dynamic", "procedure"):
+            wc, ec = w["combined_abstention_by_category"][cat], e["combined_abstention_by_category"][cat]
+            cat_acc = (wc["pct_correct"] * wc["count"] + ec["pct_correct"] * ec["count"]) / (wc["count"] + ec["count"])
+            assert abs(cat_acc - mo[f"{cat}_accuracy"]) < 1e-9 and abs(cat_acc - exp[cat]) < 1e-9
+        wg, eg = w["non_abstention_by_category"]["gotchas"], e["non_abstention_by_category"]["gotchas"]
+        got_acc = (wg["pct_correct"] * wg["count"] + eg["pct_correct"] * eg["count"]) / (wg["count"] + eg["count"])
+        assert abs(got_acc - mo["gotchas_accuracy"]) < 1e-9 and abs(got_acc - exp["gotchas"]) < 1e-9
+
+        assert abs(comb_acc - mo["overall_full_set"]) < 1e-9 and abs(comb_acc - exp["overall"]) < 1e-9
+        assert abs(comb_non_abs - exp["non_abs"]) < 1e-9
+        assert abs(comb_abs - exp["abs"]) < 1e-9
+        assert abs(comb_lat - mo["memory_query_avg_seconds"]) < 1e-9 and abs(comb_lat - exp["avg_lat"]) < 1e-9
+
+        ov_op = ov_ops_by_name[op_name]
+        assert abs(ov_op["overall_full_set"] - comb_acc) < 1e-9
+        assert abs(ov_op["memory_query_avg_seconds"] - comb_lat) < 1e-9
+        assert abs(ov_op["lafs_accuracy_percentage_points"] - comb_acc * 100.0) < 1e-9
+        assert abs(ov_op["lafs_latency_seconds"] - comb_lat) < 1e-9
+
+        single_gain = compute_lafs_exact(ref_frontier + [(comb_lat, comb_acc * 100.0)]) - ref_lafs
+        assert abs(single_gain - exp["single_lafs_gain"]) < 1e-5, (op_name, single_gain, exp["single_lafs_gain"])
+
+        op_points.append((comb_lat, comb_acc * 100.0))
+        computed_summary[op_name] = (comb_acc * 100.0, comb_lat, single_gain)
+
+    sub_lafs = compute_lafs_exact(ref_frontier + op_points)
+    lafs_gain = sub_lafs - ref_lafs
+    assert abs(sub_lafs - lafs_obj["submission_lafs"]) < 1e-6, (sub_lafs, lafs_obj["submission_lafs"])
+    assert abs(lafs_gain - lafs_obj["lafs_gain"]) < 1e-6, (lafs_gain, lafs_obj["lafs_gain"])
+    f_acc, f_lat, f_gain = computed_summary["fast"]
+    v_acc, v_lat, v_gain = computed_summary["verified"]
+    print(
+        f"[OK] LongMemEval-V2 Small (451/451, SpaceJar v0.4.3, 2 OPs, 0/902 truncated, 100+100 shared haystacks identical): "
+        f"fast={f_acc:.2f}%@{f_lat:.3f}s (+{f_gain:.4f}), verified={v_acc:.2f}%@{v_lat:.3f}s (+{v_gain:.4f}) -> "
+        f"2-pt LAFS={sub_lafs:.4f} vs ref={ref_lafs:.4f} (LAFS Gain=+{lafs_gain:.4f})"
+    )
+
+
 def main() -> None:
     verify_checksums()
     verify_longmemeval()
+    verify_longmemeval_v2()
     verify_memoryarena()
     print("\nALL PUBLIC BENCHMARK RECEIPTS AND HEADLINE METRICS VERIFIED.")
 
