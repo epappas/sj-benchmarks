@@ -1,8 +1,22 @@
+[SpaceJar](../README.md) / System evidence
+
 # SpaceJar Benchmarks & Qualification Report
 
-This report compiles reproducible capability, retrieval, vector-scale, end-to-end local GPU QA, canonical cloud-LLM (`v0.4.2` LongMemEval-S & `ZexueHe/MemoryArena`), agent-tooling, and durability benchmarks for SpaceJar (`sj`), executed on a single ARM64 Linux host (ARM64 GB10 Linux workstation) with SHA-256-sealed receipt bundles (zero external API spend across Sections 1–7; itemized OpenRouter spend disclosed in [Section 9](#9-canonical-cloud-llm--stateful-agent-benchmarks-v042-270729da) and the standalone [v0.4.2 Benchmark Card](../README.md)).
+**The SpaceJar adapter passed seven of eight capability checks at 0.2.0, with all nine self-hosted systems receiving a flushed-write caveat on C8.** This engineering report compiles reproducible capability, retrieval, vector-scale, end-to-end local GPU QA, canonical cloud-LLM (`v0.4.2` LongMemEval-S & `ZexueHe/MemoryArena`), agent-tooling, and durability benchmarks for SpaceJar (`sj`), executed on a single ARM64 Linux host (ARM64 GB10 Linux workstation) with SHA-256-sealed receipt bundles (zero external API spend across Sections 1–7; itemized OpenRouter spend disclosed in [Section 9](#9-canonical-cloud-llm--stateful-agent-benchmarks-v042-270729da) and the dedicated study pages: [LongMemEval-V2 Small](longmemeval-v2.md), [LongMemEval-S](longmemeval-s.md), and [MemoryArena](memoryarena.md)).
 
-All numbers below are transcribed verbatim from sealed benchmark receipts. Every positive finding is paired with its exact measurement conditions, trade-offs, and known limits ([Section 8](#8-honest-limitations--open-work)).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/system-tests-dark.svg">
+  <img src="../assets/charts/system-tests-light.svg" width="960" alt="The historical test covers nine systems. The scan, fault tests and two-tool MCP schema are separate measurements.">
+</picture>
+
+## At a glance: what these system measurements cover
+
+- **Exact search:** The 11.08 ms measurement is warm unfiltered server p50 on a GB10, 20 queries at 100k × 1,536 dimensions and a 1,024 MiB vector cache (`a666759d`). The first cold query took 2.16 s. With a 256 MiB cache the warm median rose to 1,099.1 ms.
+- **Alternatives:** At 50k × 768 dimensions unfiltered, Qdrant HNSW had lower end-to-end p50 (3.26 vs 4.21 ms) with 0.9718 vs 1.0000 recall@10. On 2WikiMultiHopQA, hybrid text, vectors and paths retrieved all evidence in the top 10 for 84.76% of questions vs 41.43% for SpaceJar vectors alone.
+- **Recovery:** The later KVM and LazyFS tests (`96e9db4e`) covered 18 guest cuts and 22 fault-injection cases including a final audit. Drive firmware, distributed replication and power loss during compaction remain outside scope.
+- **MCP schemas:** The minimal two-tool `--toolset agent` profile measures 3,011 bytes (`<= 3,072 B`, live-verified on `v0.4.2` and `v0.4.3`). The nine-tool `--toolset memory` profile measured in [Section 6](#6-agent-dx--tooling-174--319) is separate.
+
+These figures come from sealed internal engineering reports across multiple revisions and are separate from the 33-file public benchmark manifest (`SHA256SUMS.results`). All numbers below are transcribed verbatim from sealed benchmark receipts. Every positive finding is paired with its exact measurement conditions, trade-offs, and known limits ([Section 8](#8-honest-limitations--open-work)).
 
 ## Executive Summary
 
@@ -406,14 +420,14 @@ Executed on merged `main` (`96e9db4e`, receipt bundle `track-ab-final-96e9db4e`)
 2. **Single-client vs multi-concurrency `VectorDBBench`:** Section 2 measures single-client sequential latency and QPS (`1,000` queries × `3` runs on `2WikiMultiHopQA` `768d`; `20`-query scale proof at `100k × 1,536d`). Official multi-concurrency `VectorDBBench` workloads (`1M+` vectors, `16–128` concurrent clients) remain open and have not been executed.
 3. **Cold-start cache warming & `>= 1 GiB` streaming budget:** The first vector query after opening a cold store builds the per-snapshot `ReadCache` (`103–638 ms` at `10k–50k × 768d`; `2,162 ms` unfiltered at `100k × 1,536d`); single-shot cold `sjctl` CLI queries pay this cost on every invocation, whereas persistent `sjd` serves warm steady-state queries in `0.70–3.90 ms` (`10k–50k × 768d`) and `1.91–11.08 ms` (`100k × 1,536d`) server p50. Corpora `>= 1 GiB` above the `1024 MiB` default prefix-pin without cliffing and can be tuned via `--read-cache-vector-mib` / `SJ_READ_CACHE_VECTOR_MIB` up to `65536 MiB`, while ANN indexes and official multi-concurrency `VectorDBBench` remain open.
 4. **Ingest throughput and on-disk footprint:** Because SpaceJar writes immutable content-addressed segments, cryptographic source-evidence spans, and a non-pruning outcome ledger, ingest time (`25.2 s` vs `20.1 s` Qdrant at `50k`; `575 s` vs `21.3 s` Qdrant for `54,957` 2Wiki passages with full graph+claims) and disk usage (`1.10 GiB` vs `0.68 GiB` at `50k`) are higher than pure vector or BM25 indexes without provenance or history.
-5. **Local diagnostic LLMs (Section 5) vs cloud frontier LLMs (Section 9):** Section 5 (`96e9db4e`) used `$0` local Ollama models (`qwen2.5-coder:14b-32k`, `32b-32k` judge, `llama3.1:8b`), with `14b-32k` over-abstention (`FP = 257–299/470`) and `32b-32k` `_abs` strictness (`23/30` vs programmatic `30/30`) transparently disclosed in Section 5.3. Canonical cloud-LLM evaluations (`openai/gpt-5-mini`, `openai/gpt-4o-2024-08-06` reader & official `temp=0` judge) are now completed on shipped `v0.4.2` in [Section 9](#9-canonical-cloud-llm--stateful-agent-benchmarks-v042-270729da) and [v0.4.2 Benchmark Card](../README.md); the paid multi-replicate `#319` Anthropic matrix remains **`SKIPPED / BLOCKED`** pending separate owner authorization.
+5. **Local diagnostic LLMs (Section 5) vs cloud frontier LLMs (Section 9):** Section 5 (`96e9db4e`) used `$0` local Ollama models (`qwen2.5-coder:14b-32k`, `32b-32k` judge, `llama3.1:8b`), with `14b-32k` over-abstention (`FP = 257–299/470`) and `32b-32k` `_abs` strictness (`23/30` vs programmatic `30/30`) transparently disclosed in Section 5.3. Canonical cloud-LLM evaluations (`openai/gpt-5-mini`, `openai/gpt-4o-2024-08-06` reader & official `temp=0` judge) are now completed on shipped `v0.4.2` in [Section 9](#9-canonical-cloud-llm--stateful-agent-benchmarks-v042-270729da) and the dedicated study pages ([LongMemEval-V2 Small](longmemeval-v2.md), [LongMemEval-S](longmemeval-s.md), [MemoryArena](memoryarena.md)); the paid multi-replicate `#319` Anthropic matrix remains **`SKIPPED / BLOCKED`** pending separate owner authorization.
 6. **Single-node architecture & durability boundaries:** SpaceJar targets a single node on a qualified local Unix filesystem (SpaceJar operator guides, Reference). Distributed consensus/replication, physical drive firmware/controller volatile caches, and sweep-during-power-loss are not qualified.
 
 ---
 
 ## 9. Canonical Cloud-LLM & Stateful Agent Benchmarks (`v0.4.2`, `270729da`)
 
-Executed against the unmodified shipped `v0.4.2` (`270729da`) ARM64 release binaries on an ARM64 GB10 Linux workstation with `$0.00` ingest LLM cost (local GB10 embeddings via Ollama) and verbatim official `openai/gpt-4o-2024-08-06` (`temperature = 0`, 100% LLM-judged abstention, zero regex shortcuts) grading via OpenRouter. See [v0.4.2 Benchmark Card](../README.md) for the standalone submission table, negative ablation receipts, and BibTeX citation bundle.
+Executed against the unmodified shipped `v0.4.2` (`270729da`) ARM64 release binaries on an ARM64 GB10 Linux workstation with `$0.00` ingest LLM cost (local GB10 embeddings via Ollama) and verbatim official `openai/gpt-4o-2024-08-06` (`temperature = 0`, 100% LLM-judged abstention, zero regex shortcuts) grading via OpenRouter. For the complete `v0.4.3` and `v0.4.2` benchmark pages with charts, ablations and citations, see [LongMemEval-V2 Small](longmemeval-v2.md), [LongMemEval-S](longmemeval-s.md), [MemoryArena](memoryarena.md), and [Reproducibility](reproducibility.md).
 
 ### 9.1 Canonical `LongMemEval-S` (`500 / 500` Full Split & `gpt-4o` Control)
 

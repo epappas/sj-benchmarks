@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="456" viewBox="0 0 960 456" role="img"><title>What happened at ingest?</title><desc>Published context. Accuracy aggregation, readers and sample sizes differ. No comparative dollar estimates.</desc>
+<rect x="1.00" y="1.00" width="958.00" height="454.00" rx="14" fill="#101822" stroke="#324152"/>
+<text x="32.00" y="38.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">03    /    LONGMEMEVAL-S      •      DIFFERENT EVALUATION PROTOCOLS</text>
+<text x="32.00" y="78.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">What happened at ingest?</text>
+<text x="32.00" y="121.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">System</text>
+<text x="337.00" y="121.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Score</text>
+<text x="468.00" y="121.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Aggregation or sample</text>
+<text x="730.00" y="121.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Ingest</text>
+<rect x="24.00" y="138.00" width="912.00" height="28.00" rx="4" fill="#163c3b" stroke="none"/>
+<text x="32.00" y="158.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">gpt-5-mini   /   reader</text>
+<text x="32.00" y="193.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">SpaceJar</text>
+<text x="337.00" y="193.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">91.80%</text>
+<text x="468.00" y="193.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Per question · n=500</text>
+<text x="730.00" y="193.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">$0 · no LLM</text>
+<text x="32.00" y="224.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Mastra OM</text>
+<text x="337.00" y="224.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">94.87%</text>
+<text x="468.00" y="224.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">6-category mean</text>
+<text x="730.00" y="224.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Gemini 2.5 Flash</text>
+<rect x="24.00" y="254.00" width="912.00" height="28.00" rx="4" fill="#163c3b" stroke="none"/>
+<text x="32.00" y="274.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">gpt-4o   /   reader</text>
+<text x="32.00" y="309.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">SpaceJar</text>
+<text x="337.00" y="309.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">73.00%</text>
+<text x="468.00" y="309.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Per question · n=100</text>
+<text x="730.00" y="309.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">$0 · no LLM</text>
+<text x="32.00" y="340.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Mastra OM</text>
+<text x="337.00" y="340.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">84.23%</text>
+<text x="468.00" y="340.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">6-category mean</text>
+<text x="730.00" y="340.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Gemini 2.5 Flash</text>
+<text x="32.00" y="371.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Zep</text>
+<text x="337.00" y="371.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">71.20%</text>
+<text x="468.00" y="371.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Zep paper · Table 2</text>
+<text x="730.00" y="371.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Graph extraction</text>
+<text x="32.00" y="402.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Full context</text>
+<text x="337.00" y="402.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">60.20%</text>
+<text x="468.00" y="402.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Zep paper · Table 2</text>
+<text x="730.00" y="402.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">No index</text>
+<text x="32.00" y="438.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Local embeddings at ingest. Reader and judge cost $6.44 on 500 questions. No matched cost data.</text>
+</svg>

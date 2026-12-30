@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="676" viewBox="0 0 960 676" role="img"><title>Seven passes and one caveat in the adapter tests</title><desc>Nine self-hosted systems tested under SpaceJar’s capability protocol at revision 6dd0c8b2. The bottom row is a separate set of measurements.</desc>
+<rect x="1.00" y="1.00" width="958.00" height="674.00" rx="14" fill="#ffffff" stroke="#dde4ec"/>
+<text x="32.00" y="38.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">05    /    SYSTEM TESTS      •      HISTORICAL REPORT      /      MULTIPLE REVISIONS</text>
+<text x="32.00" y="78.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Seven passes and one caveat in the adapter tests</text>
+<text x="32.00" y="110.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">SpaceJar 0.2.0 · 6dd0c8b2   |   P pass   C caveat   F failed test   – unsupported by adapter</text>
+<text x="244.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Lineage</text>
+<text x="333.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">As-of</text>
+<text x="422.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Citations</text>
+<text x="511.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Retract</text>
+<text x="600.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Read back</text>
+<text x="689.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Replay</text>
+<text x="778.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Isolation</text>
+<text x="867.00" y="152.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Crash</text>
+<text x="32.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">SpaceJar</text>
+<rect x="204.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="244.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="293.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="333.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="382.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="422.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="471.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="511.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="560.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="689.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="738.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="778.00" y="189.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="827.00" y="169.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="189.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="223.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">OpenSearch</text>
+<rect x="204.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="223.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="293.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="223.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="382.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="223.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="511.00" y="223.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="560.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="223.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="223.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="778.00" y="223.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="827.00" y="203.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="223.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="257.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Qdrant</text>
+<rect x="204.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="257.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="293.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="257.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="382.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="257.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="511.00" y="257.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="560.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="257.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="257.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="778.00" y="257.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="827.00" y="237.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="257.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="291.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">SQLite FTS5</text>
+<rect x="204.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="291.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="293.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="291.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="382.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="291.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="511.00" y="291.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="560.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="291.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="291.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="778.00" y="291.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="827.00" y="271.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="291.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="325.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Mem0</text>
+<rect x="204.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="325.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="293.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="325.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="382.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="325.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="511.00" y="325.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="560.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="325.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="325.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="778.00" y="325.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="827.00" y="305.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="325.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="359.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Graphiti</text>
+<rect x="204.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="359.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="293.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="359.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="382.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="359.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="511.00" y="359.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="560.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="359.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="359.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="778.00" y="359.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="827.00" y="339.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="359.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="393.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Cognee</text>
+<rect x="204.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="393.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="293.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="393.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="382.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="393.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="511.00" y="393.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="560.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="393.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="393.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="778.00" y="393.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="827.00" y="373.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="393.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="427.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Letta</text>
+<rect x="204.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="427.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="293.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="427.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="382.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="427.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="511.00" y="427.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="560.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="427.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="427.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="778.00" y="427.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="827.00" y="407.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="427.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="461.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">MemoryCore</text>
+<rect x="204.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="244.00" y="461.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="293.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="333.00" y="461.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="382.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="422.00" y="461.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">–</text>
+<rect x="471.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="511.00" y="461.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="560.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#d5f3ed" stroke="none"/>
+<text x="600.00" y="461.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">P</text>
+<rect x="649.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="689.00" y="461.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="738.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="778.00" y="461.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">F</text>
+<rect x="827.00" y="441.00" width="80.00" height="28.00" rx="4" fill="#ffedd4" stroke="none"/>
+<text x="867.00" y="461.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<text x="32.00" y="501.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">C8 covered flushed writes after process termination. The fault tests below were separate.</text>
+<line x1="32.00" y1="524.00" x2="928.00" y2="524.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="568.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">11.08 ms</text>
+<text x="32.00" y="596.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Warm server p50</text>
+<text x="32.00" y="621.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">100k × 1,536 exact scan</text>
+<text x="32.00" y="646.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">a666759d   ·   20 queries</text>
+<text x="337.00" y="568.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">18/18  +  22/22</text>
+<text x="337.00" y="596.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">KVM cuts + LazyFS cases</text>
+<text x="337.00" y="621.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Single node, simulated faults</text>
+<text x="337.00" y="646.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">96e9db4e</text>
+<text x="642.00" y="568.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">3,011 B</text>
+<text x="642.00" y="596.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Two MCP tools</text>
+<text x="642.00" y="621.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Agent schema, as reported</text>
+<text x="642.00" y="646.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">v0.4.2 and v0.4.3</text>
+</svg>

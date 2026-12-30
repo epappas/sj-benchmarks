@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="652" viewBox="0 0 960 652" role="img"><title>Peak memory tokens fell in all five cohorts</title><desc>Task outcomes were mixed. Math and WebShop used more average memory tokens as measured.</desc>
+<rect x="1.00" y="1.00" width="958.00" height="650.00" rx="14" fill="#ffffff" stroke="#dde4ec"/>
+<text x="32.00" y="38.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">04    /    ZEXUEHE / MEMORYARENA      •      170 PAIRED SESSIONS</text>
+<text x="32.00" y="78.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Peak memory tokens fell in all five cohorts</text>
+<text x="32.00" y="119.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">A    Task outcomes</text>
+<text x="533.00" y="119.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">B    Memory tokens vs dense RAG</text>
+<text x="32.00" y="147.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">SpaceJar first   /   dense RAG second</text>
+<line x1="508.00" y1="99.00" x2="508.00" y2="522.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<rect x="534.00" y="137.00" width="19.00" height="10.00" rx="2" fill="#00695f" stroke="none"/>
+<text x="561.00" y="147.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Peak</text>
+<circle cx="642.00" cy="142.00" r="5" stroke="#172335" stroke-width="2.5" fill="#ffffff"/>
+<text x="654.00" y="147.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Average</text>
+<line x1="540.00" y1="184.00" x2="540.00" y2="524.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="540.00" y="175.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">-80%</text>
+<line x1="664.00" y1="184.00" x2="664.00" y2="524.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="664.00" y="175.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">-40%</text>
+<line x1="788.00" y1="184.00" x2="788.00" y2="524.00" stroke="#47586e" stroke-width="1" stroke-dasharray="none"/>
+<text x="788.00" y="175.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0%</text>
+<line x1="850.00" y1="184.00" x2="850.00" y2="524.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="850.00" y="175.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">20%</text>
+<line x1="32.00" y1="180.00" x2="488.00" y2="180.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="207.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Travel</text>
+<text x="144.00" y="207.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">slots passed</text>
+<text x="488.00" y="207.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">McNemar p=1.79 × 10⁻⁷</text>
+<text x="32.00" y="233.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">22.33%  /  16.99%</text>
+<text x="488.00" y="233.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">+5.34 pp</text>
+<rect x="693.58" y="196.00" width="94.42" height="12.00" rx="2" fill="#00695f" stroke="none"/>
+<text x="929.00" y="208.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end">-30.5%</text>
+<circle cx="617.30" cy="225.00" r="5" stroke="#172335" stroke-width="2.5" fill="#ffffff"/>
+<text x="929.00" y="231.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">-55.1%</text>
+<line x1="32.00" y1="250.00" x2="488.00" y2="250.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="277.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Math</text>
+<text x="144.00" y="277.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">subtask accuracy</text>
+<text x="488.00" y="277.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">McNemar p=0.0488</text>
+<text x="32.00" y="303.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">33.62%  /  29.66%</text>
+<text x="488.00" y="303.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">+3.95 pp</text>
+<rect x="653.10" y="266.00" width="134.90" height="12.00" rx="2" fill="#00695f" stroke="none"/>
+<text x="929.00" y="278.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end">-43.5%</text>
+<circle cx="851.03" cy="295.00" r="5" stroke="#172335" stroke-width="2.5" fill="#ffffff"/>
+<text x="929.00" y="301.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">+20.3%</text>
+<line x1="32.00" y1="320.00" x2="488.00" y2="320.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="347.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Physics</text>
+<text x="144.00" y="347.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">paper pass</text>
+<text x="488.00" y="347.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">McNemar p=1</text>
+<text x="32.00" y="373.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">75.00%  /  75.00%</text>
+<text x="488.00" y="373.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">15/20 each</text>
+<rect x="773.94" y="336.00" width="14.06" height="12.00" rx="2" fill="#00695f" stroke="none"/>
+<text x="929.00" y="348.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end">-4.5%</text>
+<circle cx="782.56" cy="365.00" r="5" stroke="#172335" stroke-width="2.5" fill="#ffffff"/>
+<text x="929.00" y="371.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">-1.8%</text>
+<line x1="32.00" y1="390.00" x2="488.00" y2="390.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="417.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Search</text>
+<text x="144.00" y="417.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">final accuracy</text>
+<text x="488.00" y="417.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">McNemar p=1</text>
+<text x="32.00" y="443.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">3.33%  /  3.33%</text>
+<text x="488.00" y="443.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">1/30 each</text>
+<rect x="584.97" y="406.00" width="203.03" height="12.00" rx="2" fill="#00695f" stroke="none"/>
+<text x="929.00" y="418.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end">-65.5%</text>
+<circle cx="551.32" cy="435.00" r="5" stroke="#172335" stroke-width="2.5" fill="#ffffff"/>
+<text x="929.00" y="441.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">-76.3%*</text>
+<line x1="32.00" y1="460.00" x2="488.00" y2="460.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="487.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">WebShop</text>
+<text x="144.00" y="487.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">mean reward</text>
+<text x="488.00" y="487.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">sign p=0.0503</text>
+<text x="32.00" y="513.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">0.2773  /  0.3130</text>
+<text x="488.00" y="513.00" fill="#934500" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">-0.036</text>
+<rect x="722.30" y="476.00" width="65.70" height="12.00" rx="2" fill="#00695f" stroke="none"/>
+<text x="929.00" y="488.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end">-21.2%</text>
+<circle cx="790.32" cy="505.00" r="5" stroke="#172335" stroke-width="2.5" fill="#ffffff"/>
+<text x="929.00" y="511.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">+0.7%*</text>
+<line x1="32.00" y1="537.00" x2="928.00" y2="537.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="565.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Math and Physics used v0.4.2 on full splits. Travel, Search and WebShop used v0.4.3 on subsets.</text>
+<text x="32.00" y="594.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">* Empty first turns count only for dense RAG in Search and WebShop averages.</text>
+<text x="32.00" y="623.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Tests use the row’s paired units. Steps within a session may be correlated. No pooled score.</text>
+</svg>

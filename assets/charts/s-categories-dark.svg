@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="554" viewBox="0 0 960 554" role="img"><title>Where did the reader answer correctly?</title><desc>Answer accuracy by category with separate all-gold retrieval markers. Abstention is scored separately.</desc>
+<rect x="1.00" y="1.00" width="958.00" height="552.00" rx="14" fill="#101822" stroke="#324152"/>
+<text x="32.00" y="38.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">02    /    LONGMEMEVAL-S      •      v0.4.2      /      500 QUESTIONS</text>
+<text x="32.00" y="78.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Where did the reader answer correctly?</text>
+<text x="32.00" y="118.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">91.80%   answers correct   ·   459/500</text>
+<text x="476.00" y="118.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">97.45%   all gold sessions @15   ·   458/470</text>
+<line x1="222.00" y1="166.00" x2="222.00" y2="453.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="222.00" y="156.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">0%</text>
+<line x1="326.60" y1="166.00" x2="326.60" y2="453.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="326.60" y="156.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">20%</text>
+<line x1="431.20" y1="166.00" x2="431.20" y2="453.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="431.20" y="156.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">40%</text>
+<line x1="535.80" y1="166.00" x2="535.80" y2="453.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="535.80" y="156.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">60%</text>
+<line x1="640.40" y1="166.00" x2="640.40" y2="453.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="640.40" y="156.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">80%</text>
+<line x1="745.00" y1="166.00" x2="745.00" y2="453.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="745.00" y="156.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">100%</text>
+<text x="32.00" y="190.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Assistant</text>
+<rect x="222.00" y="175.00" width="523.00" height="18.00" rx="3" fill="#53dfc7" stroke="none"/>
+<circle cx="745.00" cy="184.00" r="6" stroke="#f1f6fc" stroke-width="2.5" fill="#101822"/>
+<text x="831.00" y="190.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">100.00%</text>
+<text x="927.00" y="190.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">56/56</text>
+<text x="32.00" y="232.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">User</text>
+<rect x="222.00" y="217.00" width="514.83" height="18.00" rx="3" fill="#53dfc7" stroke="none"/>
+<circle cx="745.00" cy="226.00" r="6" stroke="#f1f6fc" stroke-width="2.5" fill="#101822"/>
+<text x="831.00" y="232.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">98.44%</text>
+<text x="927.00" y="232.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">63/64</text>
+<text x="32.00" y="274.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Knowledge update</text>
+<rect x="222.00" y="259.00" width="486.68" height="18.00" rx="3" fill="#53dfc7" stroke="none"/>
+<circle cx="737.74" cy="268.00" r="6" stroke="#f1f6fc" stroke-width="2.5" fill="#101822"/>
+<text x="831.00" y="274.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">93.06%</text>
+<text x="927.00" y="274.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">67/72</text>
+<text x="32.00" y="316.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Temporal reasoning</text>
+<rect x="222.00" y="301.00" width="485.94" height="18.00" rx="3" fill="#53dfc7" stroke="none"/>
+<circle cx="728.53" cy="310.00" r="6" stroke="#f1f6fc" stroke-width="2.5" fill="#101822"/>
+<text x="831.00" y="316.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">92.91%</text>
+<text x="927.00" y="316.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">118/127</text>
+<text x="32.00" y="358.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Abstention</text>
+<rect x="222.00" y="343.00" width="470.70" height="18.00" rx="3" fill="#53dfc7" stroke="none"/>
+<text x="831.00" y="358.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">90.00%</text>
+<text x="927.00" y="358.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">27/30</text>
+<text x="32.00" y="400.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Multi-session</text>
+<rect x="222.00" y="385.00" width="449.52" height="18.00" rx="3" fill="#53dfc7" stroke="none"/>
+<circle cx="719.07" cy="394.00" r="6" stroke="#f1f6fc" stroke-width="2.5" fill="#101822"/>
+<text x="831.00" y="400.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">85.95%</text>
+<text x="927.00" y="400.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">104/121</text>
+<text x="32.00" y="442.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Preference</text>
+<rect x="222.00" y="427.00" width="418.40" height="18.00" rx="3" fill="#53dfc7" stroke="none"/>
+<circle cx="727.57" cy="436.00" r="6" stroke="#f1f6fc" stroke-width="2.5" fill="#101822"/>
+<text x="831.00" y="442.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">80.00%</text>
+<text x="927.00" y="442.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">24/30</text>
+<rect x="32.00" y="475.00" width="25.00" height="11.00" rx="2" fill="#53dfc7" stroke="none"/>
+<text x="66.00" y="487.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Correct answers</text>
+<circle cx="277.00" cy="481.00" r="6" stroke="#f1f6fc" stroke-width="2.5" fill="#101822"/>
+<text x="295.00" y="487.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">All gold sessions retrieved in the top 15   ·   answerable questions only</text>
+<text x="32.00" y="530.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Of 41 errors, 28 occurred with all gold sessions retrieved, 10 with incomplete retrieval and 3 on abstention.</text>
+</svg>

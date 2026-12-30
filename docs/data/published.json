@@ -1,0 +1,50 @@
+{
+  "checked": "2026-12-30",
+  "sources": [
+    "https://xiaowu0162.github.io/longmemeval-v2/",
+    "https://mastra.ai/research/observational-memory",
+    "https://arxiv.org/html/2501.13956v1#S4.T2"
+  ],
+  "leaderboard": [
+    [
+      "AgentRunbook-C v2 Online",
+      2.823
+    ],
+    [
+      "Perpetual Recall V3",
+      1.096
+    ],
+    [
+      "OPS-Agentic-Memory-v1",
+      0.322
+    ]
+  ],
+  "gpt-5-mini": [
+    [
+      "Mastra OM",
+      94.87,
+      "6-category mean",
+      "Gemini 2.5 Flash"
+    ]
+  ],
+  "gpt-4o": [
+    [
+      "Mastra OM",
+      84.23,
+      "6-category mean",
+      "Gemini 2.5 Flash"
+    ],
+    [
+      "Zep",
+      71.2,
+      "Zep paper · Table 2",
+      "Graph extraction"
+    ],
+    [
+      "Full context",
+      60.2,
+      "Zep paper · Table 2",
+      "No index"
+    ]
+  ]
+}

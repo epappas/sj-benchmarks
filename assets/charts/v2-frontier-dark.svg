@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="652" viewBox="0 0 960 652" role="img"><title>Two query modes lift the frontier by 8.32 LAFS points</title><desc>The shaded area is the improvement over the reference from 1 to 200 seconds. Both modes reuse one index per domain.</desc>
+<rect x="1.00" y="1.00" width="958.00" height="650.00" rx="14" fill="#101822" stroke="#324152"/>
+<text x="32.00" y="38.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">01    /    LONGMEMEVAL-V2 SMALL      •      v0.4.3      /      451 QUESTIONS</text>
+<text x="32.00" y="78.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Two query modes lift the frontier by 8.32 LAFS points</text>
+<text x="32.00" y="110.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Answer accuracy</text>
+<line x1="446.00" y1="104.00" x2="475.00" y2="104.00" stroke="#b0bfd0" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="484.00" y="110.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Reference</text>
+<line x1="600.00" y1="104.00" x2="629.00" y2="104.00" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<text x="638.00" y="110.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">Reference + SpaceJar</text>
+<text x="71.00" y="357.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">50%</text>
+<line x1="86.00" y1="351.00" x2="901.00" y2="351.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="71.00" y="319.50" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">55%</text>
+<line x1="86.00" y1="313.50" x2="901.00" y2="313.50" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="71.00" y="282.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">60%</text>
+<line x1="86.00" y1="276.00" x2="901.00" y2="276.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="71.00" y="244.50" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">65%</text>
+<line x1="86.00" y1="238.50" x2="901.00" y2="238.50" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="71.00" y="207.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">70%</text>
+<line x1="86.00" y1="201.00" x2="901.00" y2="201.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="71.00" y="169.50" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">75%</text>
+<line x1="86.00" y1="163.50" x2="901.00" y2="163.50" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="71.00" y="132.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="end">80%</text>
+<line x1="86.00" y1="126.00" x2="901.00" y2="126.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<line x1="86.00" y1="126.00" x2="86.00" y2="366.00" stroke="#324152" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="86.00" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">0.1</text>
+<line x1="203.80" y1="126.00" x2="203.80" y2="366.00" stroke="#324152" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="203.80" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">0.3</text>
+<line x1="332.89" y1="126.00" x2="332.89" y2="366.00" stroke="#b0bfd0" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="332.89" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">1</text>
+<line x1="450.69" y1="126.00" x2="450.69" y2="366.00" stroke="#324152" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="450.69" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">3</text>
+<line x1="579.79" y1="126.00" x2="579.79" y2="366.00" stroke="#324152" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="579.79" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">10</text>
+<line x1="697.58" y1="126.00" x2="697.58" y2="366.00" stroke="#324152" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="697.58" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">30</text>
+<line x1="826.68" y1="126.00" x2="826.68" y2="366.00" stroke="#324152" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="826.68" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">100</text>
+<line x1="901.00" y1="126.00" x2="901.00" y2="366.00" stroke="#324152" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="901.00" y="388.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">200</text>
+<text x="323.89" y="149.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">Scoring starts at 1 s →</text>
+<rect x="332.89" y="291.96" width="255.47" height="51.54" rx="0" fill="#163c3b" stroke="none"/>
+<rect x="588.36" y="218.79" width="97.53" height="124.71" rx="0" fill="#163c3b" stroke="none"/>
+<rect x="685.89" y="218.79" width="149.34" height="67.71" rx="0" fill="#163c3b" stroke="none"/>
+<line x1="160.32" y1="343.50" x2="243.91" y2="343.50" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="243.91" y1="343.50" x2="243.91" y2="291.96" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="243.91" y1="291.96" x2="588.36" y2="291.96" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="588.36" y1="291.96" x2="588.36" y2="218.79" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="588.36" y1="218.79" x2="835.23" y2="218.79" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="835.23" y1="218.79" x2="835.23" y2="164.25" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="835.23" y1="164.25" x2="901.00" y2="164.25" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="901.00" y1="164.25" x2="901.00" y2="164.25" stroke="#53dfc7" stroke-width="4" stroke-dasharray="none"/>
+<line x1="160.32" y1="343.50" x2="685.89" y2="343.50" stroke="#b0bfd0" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="685.89" y1="343.50" x2="685.89" y2="286.50" stroke="#b0bfd0" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="685.89" y1="286.50" x2="835.23" y2="286.50" stroke="#b0bfd0" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="835.23" y1="286.50" x2="835.23" y2="164.25" stroke="#b0bfd0" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="835.23" y1="164.25" x2="901.00" y2="164.25" stroke="#b0bfd0" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="901.00" y1="164.25" x2="901.00" y2="164.25" stroke="#b0bfd0" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="160.32" cy="343.50" r="5" stroke="#b0bfd0" stroke-width="2.5" fill="#101822"/>
+<circle cx="685.89" cy="286.50" r="5" stroke="#b0bfd0" stroke-width="2.5" fill="#101822"/>
+<circle cx="835.23" cy="164.25" r="5" stroke="#b0bfd0" stroke-width="2.5" fill="#101822"/>
+<circle cx="243.91" cy="291.96" r="6" stroke="#53dfc7" stroke-width="2.5" fill="#53dfc7"/>
+<circle cx="588.36" cy="218.79" r="6" stroke="#53dfc7" stroke-width="2.5" fill="#53dfc7"/>
+<text x="243.91" y="274.96" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">fast   57.87%  /  0.436 s</text>
+<text x="576.36" y="224.79" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="end">verified   67.63%  /  10.832 s</text>
+<text x="99.00" y="312.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">RAG + notes</text>
+<text x="99.00" y="330.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">51.0%  /  0.2 s</text>
+<text x="695.89" y="309.50" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">AgentRunbook-R</text>
+<text x="695.89" y="328.50" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">58.6%  /  26.9 s</text>
+<text x="823.23" y="155.25" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="end">AgentRunbook-C    74.9%  /  108.3 s</text>
+<text x="493.00" y="416.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Mean memory-query latency in seconds   /   log scale</text>
+<line x1="32.00" y1="437.00" x2="928.00" y2="437.00" stroke="#324152" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="468.00" fill="#f1f6fc" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">LAFS gain</text>
+<text x="928.00" y="468.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">Author result and published Small entries   /   2026-12-30</text>
+<text x="32.00" y="501.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">SpaceJar   ·   author run</text>
+<rect x="308.00" y="488.00" width="499.05" height="14.00" rx="3" fill="#53dfc7" stroke="none"/>
+<text x="821.05" y="501.00" fill="#53dfc7" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">+8.3175</text>
+<text x="32.00" y="532.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">AgentRunbook-C v2 Online</text>
+<rect x="308.00" y="519.00" width="169.38" height="14.00" rx="3" fill="#b0bfd0" stroke="none"/>
+<text x="491.38" y="532.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">+2.823</text>
+<text x="32.00" y="563.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Perpetual Recall V3</text>
+<rect x="308.00" y="550.00" width="65.76" height="14.00" rx="3" fill="#b0bfd0" stroke="none"/>
+<text x="387.76" y="563.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">+1.096</text>
+<text x="32.00" y="594.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">OPS-Agentic-Memory-v1</text>
+<rect x="308.00" y="581.00" width="19.32" height="14.00" rx="3" fill="#b0bfd0" stroke="none"/>
+<text x="341.32" y="594.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">+0.322</text>
+<text x="32.00" y="628.00" fill="#b0bfd0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Each gain uses the same fixed reference. SpaceJar has no rank in this snapshot.</text>
+</svg>
