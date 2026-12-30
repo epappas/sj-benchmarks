@@ -211,6 +211,168 @@ def verify_memoryarena() -> None:
         assert (got_pass, got_ok, got_tot) == (exp_pass, exp_ok, exp_tot), (arm, got_pass, got_ok, got_tot)
     print("[OK] MemoryArena formal_reasoning_phys (20/20, 86 subtasks, 4/4 arms verified): 15/20 = 75.00% passrate tie (SJ 57/86, BM25 61/86, DenseRAG 61/86, LongCtx 62/86; redacted clean)")
 
+    # 3. group_travel_planner (50 groups, 340 travelers, 1,742 constrained slots/arm, SpaceJar v0.4.3)
+    tp_rows = load_jsonl(base / "group_travel_planner_50groups_results_public.jsonl")
+    tp_sum = json.loads((base / "group_travel_planner_50groups_summary.json").read_text(encoding="utf-8"))
+    assert len(tp_rows) == 100
+    tp_by_arm: dict[str, dict[Any, dict[str, Any]]] = collections.defaultdict(dict)
+    for r in tp_rows:
+        for forbidden in ("query", "ground_truth", "memory_context", "daily_plans", "scratchpad"):
+            assert forbidden not in r, f"Unredacted field {forbidden!r} in travel row!"
+        tp_by_arm[r["arm"]][r["group_id"]] = r
+    assert len(tp_by_arm["spacejar_v043"]) == 50 and set(tp_by_arm["spacejar_v043"]) == set(tp_by_arm["memoryarena_dense_rag"])
+
+    tp_slots: dict[str, dict[tuple[Any, ...], bool]] = {"spacejar_v043": {}, "memoryarena_dense_rag": {}}
+    tp_sps: dict[str, float] = {}
+    tp_avg_mem: dict[str, float] = {}
+    tp_max_mem: dict[str, int] = {}
+    tp_in_tok: dict[str, int] = {}
+    for arm in ("spacejar_v043", "memoryarena_dense_rag"):
+        g_rates: list[float] = []
+        tot_p = 0
+        for gid, r in sorted(tp_by_arm[arm].items()):
+            p_rates: list[float] = []
+            for p in r["persons"]:
+                tot_p += 1
+                if p["constrained_slots"] > 0:
+                    p_rates.append(p["passed_slots"] / p["constrained_slots"])
+                for sl in p["slots"]:
+                    tp_slots[arm][(gid, p["person_idx"], sl["day"], sl["slot"])] = bool(sl["passed"])
+            if p_rates:
+                g_rates.append(sum(p_rates) / len(p_rates))
+        assert tot_p == 340 and len(tp_slots[arm]) == 1742, (arm, tot_p, len(tp_slots[arm]))
+        tp_sps[arm] = round(100.0 * sum(g_rates) / len(g_rates), 2)
+        tp_avg_mem[arm] = round(sum(float(r["memory_stats"]["avg_memory_tokens"]) for r in tp_by_arm[arm].values()) / 50, 2)
+        tp_max_mem[arm] = max(int(r["memory_stats"]["max_memory_tokens"]) for r in tp_by_arm[arm].values())
+        tp_in_tok[arm] = sum(int(r["input_tokens"]) for r in tp_by_arm[arm].values())
+
+    sj_sl_ok = sum(tp_slots["spacejar_v043"].values())
+    dr_sl_ok = sum(tp_slots["memoryarena_dense_rag"].values())
+    tp_b = sum(1 for k in tp_slots["spacejar_v043"] if tp_slots["spacejar_v043"][k] and not tp_slots["memoryarena_dense_rag"][k])
+    tp_c = sum(1 for k in tp_slots["spacejar_v043"] if not tp_slots["spacejar_v043"][k] and tp_slots["memoryarena_dense_rag"][k])
+    tp_p = exact_mcnemar_two_sided(tp_b, tp_c)
+    tp_ent_hits = sum(int(r["memory_stats"]["entity_graph_hits"]) for r in tp_by_arm["spacejar_v043"].values())
+    assert (tp_sps["spacejar_v043"], tp_sps["memoryarena_dense_rag"]) == (24.0, 20.6), tp_sps
+    assert (sj_sl_ok, dr_sl_ok) == (389, 296), (sj_sl_ok, dr_sl_ok)
+    assert (tp_b, tp_c) == (204, 111), (tp_b, tp_c)
+    assert (tp_avg_mem["spacejar_v043"], tp_avg_mem["memoryarena_dense_rag"]) == (2176.27, 4843.12), tp_avg_mem
+    assert (tp_max_mem["spacejar_v043"], tp_max_mem["memoryarena_dense_rag"]) == (4290, 6169), tp_max_mem
+    assert (tp_in_tok["spacejar_v043"], tp_in_tok["memoryarena_dense_rag"]) == (3735571, 5407594), tp_in_tok
+    assert tp_ent_hits == 1356, tp_ent_hits
+    assert abs(tp_sum["paired_vs_spacejar_v043"]["memoryarena_dense_rag"]["slot_mcnemar_p"] - tp_p) < 1e-12
+    print(
+        f"[OK] MemoryArena group_travel_planner (50 groups, 340 travelers, 1,742 slots/arm, v0.4.3): "
+        f"SJ SPS={tp_sps['spacejar_v043']:.2f}% ({sj_sl_ok}/1742) vs DenseRAG={tp_sps['memoryarena_dense_rag']:.2f}% ({dr_sl_ok}/1742), "
+        f"McNemar b={tp_b}/c={tp_c} p={tp_p:.3e}, avg_tok={tp_avg_mem['spacejar_v043']} vs {tp_avg_mem['memoryarena_dense_rag']}, "
+        f"max_tok={tp_max_mem['spacejar_v043']} vs {tp_max_mem['memoryarena_dense_rag']}, entity_hits={tp_ent_hits}"
+    )
+
+    # 4. progressive_search (30 chains, 201 subqueries + 30 final queries/arm, SpaceJar v0.4.3)
+    ps_rows = load_jsonl(base / "progressive_search_30chains_results_public.jsonl")
+    ps_sum = json.loads((base / "progressive_search_30chains_summary.json").read_text(encoding="utf-8"))
+    assert len(ps_rows) == 60
+    ps_by_arm: dict[str, dict[str, dict[str, Any]]] = collections.defaultdict(dict)
+    for r in ps_rows:
+        for forbidden in ("query", "final_query", "correct_answer", "ground_truth", "memory_context", "reasoning", "extracted_final_answer"):
+            assert forbidden not in r, f"Unredacted field {forbidden!r} in search row!"
+        ps_by_arm[r["arm"]][str(r["query_id"])] = r
+    assert len(ps_by_arm["spacejar_v043"]) == 30 and set(ps_by_arm["spacejar_v043"]) == set(ps_by_arm["memoryarena_dense_rag"])
+    ps_sj = ps_by_arm["spacejar_v043"]
+    ps_dr = ps_by_arm["memoryarena_dense_rag"]
+    ps_sj_ok = sum(1 for r in ps_sj.values() if r["final_correct"])
+    ps_dr_ok = sum(1 for r in ps_dr.values() if r["final_correct"])
+    ps_b = sum(1 for q in ps_sj if ps_sj[q]["final_correct"] and not ps_dr[q]["final_correct"])
+    ps_c = sum(1 for q in ps_sj if not ps_sj[q]["final_correct"] and ps_dr[q]["final_correct"])
+    ps_sj_frec = round(100.0 * sum(r["final_recall"] for r in ps_sj.values()) / 30, 2)
+    ps_dr_frec = round(100.0 * sum(r["final_recall"] for r in ps_dr.values()) / 30, 2)
+    ps_sj_crec = round(100.0 * sum(r["chain_recall"] for r in ps_sj.values()) / 30, 2)
+    ps_dr_crec = round(100.0 * sum(r["chain_recall"] for r in ps_dr.values()) / 30, 2)
+    ps_sj_avg = round(sum(float(r["memory_stats"]["avg_memory_tokens"]) for r in ps_sj.values()) / 30, 2)
+    ps_dr_avg = round(sum(float(r["memory_stats"]["avg_memory_tokens"]) for r in ps_dr.values()) / 30, 2)
+    ps_sj_max = max(int(r["memory_stats"]["max_memory_tokens"]) for r in ps_sj.values())
+    ps_dr_max = max(int(r["memory_stats"]["max_memory_tokens"]) for r in ps_dr.values())
+    ps_sj_in = sum(int(r["agent_input_tokens"]) for r in ps_sj.values())
+    ps_dr_in = sum(int(r["agent_input_tokens"]) for r in ps_dr.values())
+    ps_ent_hits = sum(int(r["memory_stats"]["entity_graph_hits"]) for r in ps_sj.values())
+    ps_hop2_hits = sum(int(r["memory_stats"]["hop2_graph_hits"]) for r in ps_sj.values())
+    assert (ps_sj_ok, ps_dr_ok, ps_b, ps_c) == (1, 1, 1, 1), (ps_sj_ok, ps_dr_ok, ps_b, ps_c)
+    assert (ps_sj_frec, ps_dr_frec) == (2.86, 1.51), (ps_sj_frec, ps_dr_frec)
+    assert (ps_sj_crec, ps_dr_crec) == (10.95, 10.06), (ps_sj_crec, ps_dr_crec)
+    assert (ps_sj_avg, ps_dr_avg) == (898.78, 3800.25), (ps_sj_avg, ps_dr_avg)
+    assert (ps_sj_max, ps_dr_max) == (2129, 6170), (ps_sj_max, ps_dr_max)
+    assert (ps_sj_in, ps_dr_in) == (4017128, 5328912), (ps_sj_in, ps_dr_in)
+    assert (ps_ent_hits, ps_hop2_hits) == (244, 108), (ps_ent_hits, ps_hop2_hits)
+    assert sum(r["num_subqueries"] for r in ps_sj.values()) == 201
+    assert ps_sum["arms"]["spacejar_v043"]["avg_memory_tokens"] == ps_sj_avg
+    assert ps_sum["arms"]["memoryarena_dense_rag"]["avg_memory_tokens"] == ps_dr_avg
+    print(
+        f"[OK] MemoryArena progressive_search (30 chains, 201 subqueries + 30 final/arm, v0.4.3): "
+        f"SJ={ps_sj_ok}/30 ({100*ps_sj_ok/30:.2f}%) vs DenseRAG={ps_dr_ok}/30 ({100*ps_dr_ok/30:.2f}%) tie (b={ps_b}/c={ps_c}, p=1.0), "
+        f"final_recall={ps_sj_frec:.2f}% vs {ps_dr_frec:.2f}%, chain_recall={ps_sj_crec:.2f}% vs {ps_dr_crec:.2f}%, "
+        f"avg_tok={ps_sj_avg} vs {ps_dr_avg}, max_tok={ps_sj_max} vs {ps_dr_max}, graph=({ps_ent_hits} 1-hop, {ps_hop2_hits} 2-hop; zero canary)"
+    )
+
+    # 5. bundled_shopping / WebShop (30 bundles, 180 items/arm across 5 categories, SpaceJar v0.4.3)
+    ws_rows = load_jsonl(base / "bundled_shopping_30bundles_results_public.jsonl")
+    ws_sum = json.loads((base / "bundled_shopping_30bundles_summary.json").read_text(encoding="utf-8"))
+    assert len(ws_rows) == 60
+    ws_by_arm: dict[str, dict[str, dict[str, Any]]] = collections.defaultdict(dict)
+    for r in ws_rows:
+        for forbidden in ("source_file", "agent_instruction", "final_state", "memory_context"):
+            assert forbidden not in r, f"Unredacted field {forbidden!r} in shopping row!"
+        for s in r["steps"]:
+            for forbidden in ("target_name", "purchased_name", "target_asin", "purchased_asin"):
+                assert forbidden not in s, f"Unredacted step field {forbidden!r} in shopping row!"
+        ws_by_arm[r["arm"]][r["task_id"]] = r
+    assert len(ws_by_arm["spacejar_v043"]) == 30 and set(ws_by_arm["spacejar_v043"]) == set(ws_by_arm["memoryarena_dense_rag"])
+    ws_sj = ws_by_arm["spacejar_v043"]
+    ws_dr = ws_by_arm["memoryarena_dense_rag"]
+    sj_llm = {(tid, s["step"]): float(s["official_reward_llm"]) for tid, r in ws_sj.items() for s in r["steps"]}
+    dr_llm = {(tid, s["step"]): float(s["official_reward_llm"]) for tid, r in ws_dr.items() for s in r["steps"]}
+    sj_det = {(tid, s["step"]): float(s["official_reward_det"]) for tid, r in ws_sj.items() for s in r["steps"]}
+    dr_det = {(tid, s["step"]): float(s["official_reward_det"]) for tid, r in ws_dr.items() for s in r["steps"]}
+    assert len(sj_llm) == 180 and set(sj_llm) == set(dr_llm)
+    sj_avg_llm = round(sum(sj_llm.values()) / 180, 4)
+    dr_avg_llm = round(sum(dr_llm.values()) / 180, 4)
+    sj_avg_det = round(sum(sj_det.values()) / 180, 4)
+    dr_avg_det = round(sum(dr_det.values()) / 180, 4)
+    sj_purch = sum(int(r["purchased_steps"]) for r in ws_sj.values())
+    dr_purch = sum(int(r["purchased_steps"]) for r in ws_dr.values())
+    sj_full1 = sum(1 for v in sj_llm.values() if v >= 1.0 - 1e-9)
+    dr_full1 = sum(1 for v in dr_llm.values() if v >= 1.0 - 1e-9)
+    ws_w = sum(1 for k in sj_llm if sj_llm[k] > dr_llm[k] + 1e-9)
+    ws_l = sum(1 for k in sj_llm if dr_llm[k] > sj_llm[k] + 1e-9)
+    ws_fb = sum(1 for k in sj_llm if sj_llm[k] >= 1.0 - 1e-9 and dr_llm[k] < 1.0 - 1e-9)
+    ws_fc = sum(1 for k in sj_llm if sj_llm[k] < 1.0 - 1e-9 and dr_llm[k] >= 1.0 - 1e-9)
+    ws_sj_avg = round(sum(float(r["memory_stats"]["avg_memory_tokens"]) for r in ws_sj.values()) / 30, 2)
+    ws_dr_avg = round(sum(float(r["memory_stats"]["avg_memory_tokens"]) for r in ws_dr.values()) / 30, 2)
+    ws_sj_max = max(int(r["memory_stats"]["max_memory_tokens"]) for r in ws_sj.values())
+    ws_dr_max = max(int(r["memory_stats"]["max_memory_tokens"]) for r in ws_dr.values())
+    ws_ent_hits = sum(int(r["memory_stats"]["entity_graph_hits"]) for r in ws_sj.values())
+    assert (sj_avg_llm, dr_avg_llm) == (0.2773, 0.3130), (sj_avg_llm, dr_avg_llm)
+    assert (sj_avg_det, dr_avg_det) == (0.2237, 0.2557), (sj_avg_det, dr_avg_det)
+    assert (sj_purch, dr_purch, sj_full1, dr_full1) == (173, 177, 14, 15), (sj_purch, dr_purch, sj_full1, dr_full1)
+    assert (ws_w, ws_l, ws_fb, ws_fc) == (33, 52, 6, 7), (ws_w, ws_l, ws_fb, ws_fc)
+    assert (ws_sj_avg, ws_dr_avg, ws_sj_max, ws_dr_max) == (3449.83, 3424.23, 4339, 5506)
+    assert ws_ent_hits == 1736, ws_ent_hits
+    # Verify all 5 category breakdowns match summary JSON exactly
+    for cat in ("baking", "beauty", "electronics", "grocery", "home"):
+        for arm_name, amap in (("spacejar_v043", ws_sj), ("memoryarena_dense_rag", ws_dr)):
+            c_llm = [float(s["official_reward_llm"]) for r in amap.values() if r["category"] == cat for s in r["steps"]]
+            c_det = [float(s["official_reward_det"]) for r in amap.values() if r["category"] == cat for s in r["steps"]]
+            c_f1 = sum(1 for v in c_llm if v >= 1.0 - 1e-9)
+            exp_cat = ws_sum["arms"][arm_name]["by_category"][cat]
+            assert round(sum(c_llm) / len(c_llm), 4) == exp_cat["avg_reward_llm"]
+            assert round(sum(c_det) / len(c_det), 4) == exp_cat["avg_reward_det"]
+            assert c_f1 == exp_cat["steps_reward_1_llm"]
+    print(
+        f"[OK] MemoryArena bundled_shopping / WebShop (30 bundles, 180 items/arm, 5/5 cats verified, v0.4.3): "
+        f"SJ avg_reward_llm={sj_avg_llm:.4f} (det={sj_avg_det:.4f}, full1={sj_full1}, purch={sj_purch}/180) vs "
+        f"DenseRAG={dr_avg_llm:.4f} (det={dr_avg_det:.4f}, full1={dr_full1}, purch={dr_purch}/180), "
+        f"sign_test={ws_w}/{ws_l} (p={exact_mcnemar_two_sided(ws_w, ws_l):.4f}), full1.0 b={ws_fb}/c={ws_fc} (p=1.0), "
+        f"avg_tok={ws_sj_avg} vs {ws_dr_avg}, max_tok={ws_sj_max} vs {ws_dr_max}"
+    )
+
 
 def compute_lafs_exact(
     frontier: list[tuple[float, float]],

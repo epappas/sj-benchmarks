@@ -1,0 +1,163 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "temperature": 0.0,
+  "bundles_limit": 30,
+  "categories": [
+    "baking",
+    "beauty",
+    "electronics",
+    "grocery",
+    "home"
+  ],
+  "per_category": 6,
+  "arms": {
+    "spacejar_v043": {
+      "bundles": 30,
+      "bundles_exact_asin_passed": 0,
+      "bundles_full_reward_llm_passed": 0,
+      "bundle_SR_llm_pct": 0.0,
+      "steps_total": 180,
+      "steps_exact_asin_matched": 13,
+      "steps_purchased": 173,
+      "step_purchase_pct": 96.11,
+      "avg_reward_det": 0.2237,
+      "avg_reward_llm": 0.2773,
+      "steps_reward_1_llm": 14,
+      "step_success_llm_pct": 7.78,
+      "steps_reward_pos_llm": 131,
+      "by_category": {
+        "baking": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 32,
+          "avg_reward_det": 0.2137,
+          "avg_reward_llm": 0.2568,
+          "steps_reward_1_llm": 3
+        },
+        "beauty": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 35,
+          "avg_reward_det": 0.2389,
+          "avg_reward_llm": 0.3144,
+          "steps_reward_1_llm": 4
+        },
+        "electronics": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 34,
+          "avg_reward_det": 0.2093,
+          "avg_reward_llm": 0.2664,
+          "steps_reward_1_llm": 1
+        },
+        "grocery": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 36,
+          "avg_reward_det": 0.2621,
+          "avg_reward_llm": 0.3,
+          "steps_reward_1_llm": 5
+        },
+        "home": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 36,
+          "avg_reward_det": 0.1945,
+          "avg_reward_llm": 0.2487,
+          "steps_reward_1_llm": 1
+        }
+      },
+      "avg_memory_tokens": 3449.83,
+      "max_memory_tokens": 4339,
+      "total_input_tokens": 4220782,
+      "total_output_tokens": 6426,
+      "sj_telemetry": {
+        "total_adds": 663,
+        "total_recalls": 150,
+        "entity_graph_hits": 1736,
+        "hop2_graph_hits": 0,
+        "mean_recall_ms": 442.11
+      }
+    },
+    "memoryarena_dense_rag": {
+      "bundles": 30,
+      "bundles_exact_asin_passed": 0,
+      "bundles_full_reward_llm_passed": 0,
+      "bundle_SR_llm_pct": 0.0,
+      "steps_total": 180,
+      "steps_exact_asin_matched": 15,
+      "steps_purchased": 177,
+      "step_purchase_pct": 98.33,
+      "avg_reward_det": 0.2557,
+      "avg_reward_llm": 0.313,
+      "steps_reward_1_llm": 15,
+      "step_success_llm_pct": 8.33,
+      "steps_reward_pos_llm": 144,
+      "by_category": {
+        "baking": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 34,
+          "avg_reward_det": 0.3412,
+          "avg_reward_llm": 0.3718,
+          "steps_reward_1_llm": 8
+        },
+        "beauty": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 36,
+          "avg_reward_det": 0.2445,
+          "avg_reward_llm": 0.3349,
+          "steps_reward_1_llm": 3
+        },
+        "electronics": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 36,
+          "avg_reward_det": 0.262,
+          "avg_reward_llm": 0.33,
+          "steps_reward_1_llm": 1
+        },
+        "grocery": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 35,
+          "avg_reward_det": 0.2088,
+          "avg_reward_llm": 0.2623,
+          "steps_reward_1_llm": 2
+        },
+        "home": {
+          "bundles": 6,
+          "total_steps": 36,
+          "purchased_steps": 36,
+          "avg_reward_det": 0.2219,
+          "avg_reward_llm": 0.2658,
+          "steps_reward_1_llm": 1
+        }
+      },
+      "avg_memory_tokens": 3424.23,
+      "max_memory_tokens": 5506,
+      "total_input_tokens": 4291359,
+      "total_output_tokens": 6575
+    }
+  },
+  "paired_vs_spacejar_v043": {
+    "memoryarena_dense_rag": {
+      "reward_llm_sj_wins": 33,
+      "reward_llm_other_wins": 52,
+      "reward_llm_sign_test_p": 0.050251,
+      "reward_det_sj_wins": 30,
+      "reward_det_other_wins": 44,
+      "reward_det_sign_test_p": 0.130178,
+      "step_full1_llm_sj_only_b": 6,
+      "step_full1_llm_other_only_c": 7,
+      "step_full1_llm_mcnemar_p": 1.0
+    }
+  },
+  "tag": "memoryarena_bundled_shopping_30bundles_v043",
+  "benchmark": "ZexueHe/memoryarena (bundled_shopping / WebShop 1,181,436 products, 30 bundles = 6/cat x 5 categories, 180 chained items/arm)",
+  "release": "v0.4.3",
+  "commit": "a247c5de90630606fdd68608979638e7f4f8a4ec",
+  "memory_embedder": "qwen3-embedding:0.6b",
+  "attribute_judge_model": "openai/gpt-4.1-mini"
+}

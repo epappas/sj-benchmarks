@@ -1,4 +1,6 @@
 __pycache__/
 *.py[cod]
 .venv/
+out/
 out-*/
+tmp_sj_stores/

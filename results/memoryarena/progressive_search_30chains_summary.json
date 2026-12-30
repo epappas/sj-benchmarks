@@ -1,0 +1,91 @@
+{
+  "model": "openai/gpt-4.1-mini",
+  "judge_model": "openai/gpt-4.1",
+  "embed_model": "openai/text-embedding-3-small",
+  "chains_limit": 30,
+  "query_ids": [
+    "454",
+    "1235",
+    "639",
+    "718",
+    "1201",
+    "138",
+    "1002",
+    "537",
+    "160",
+    "376",
+    "1040",
+    "244",
+    "558",
+    "422",
+    "603",
+    "673",
+    "712",
+    "555",
+    "745",
+    "1249",
+    "1257",
+    "599",
+    "632",
+    "132",
+    "1176",
+    "738",
+    "350",
+    "174",
+    "484",
+    "351"
+  ],
+  "arms": {
+    "spacejar_v043": {
+      "chains": 30,
+      "subqueries_total": 201,
+      "final_correct": 1,
+      "accuracy_pct": 3.33,
+      "mean_final_recall_pct": 2.86,
+      "mean_chain_recall_pct": 10.95,
+      "mean_final_search_calls": 1.33,
+      "mean_total_search_calls": 11.07,
+      "avg_memory_tokens": 898.78,
+      "max_memory_tokens": 2129,
+      "total_agent_input_tokens": 4017128,
+      "total_agent_output_tokens": 60152,
+      "total_judge_input_tokens": 20867,
+      "total_judge_output_tokens": 2410,
+      "sj_telemetry": {
+        "total_adds": 201,
+        "total_recalls": 201,
+        "entity_graph_hits": 244,
+        "hop2_graph_hits": 108,
+        "mean_recall_ms": 287.81
+      }
+    },
+    "memoryarena_dense_rag": {
+      "chains": 30,
+      "subqueries_total": 201,
+      "final_correct": 1,
+      "accuracy_pct": 3.33,
+      "mean_final_recall_pct": 1.51,
+      "mean_chain_recall_pct": 10.06,
+      "mean_final_search_calls": 1.33,
+      "mean_total_search_calls": 10.67,
+      "avg_memory_tokens": 3800.25,
+      "max_memory_tokens": 6170,
+      "total_agent_input_tokens": 5328912,
+      "total_agent_output_tokens": 57519,
+      "total_judge_input_tokens": 20136,
+      "total_judge_output_tokens": 2285
+    }
+  },
+  "paired_vs_spacejar_v043": {
+    "memoryarena_dense_rag": {
+      "sj_only_b": 1,
+      "other_only_c": 1,
+      "mcnemar_p": 1.0
+    }
+  },
+  "tag": "memoryarena_progressive_search_30chains_v043",
+  "benchmark": "ZexueHe/memoryarena (progressive_search / BrowseComp-Plus 100,195-doc FAISS, first 30 chains, 201 subqueries + 30 final queries/arm)",
+  "release": "v0.4.3",
+  "commit": "a247c5de90630606fdd68608979638e7f4f8a4ec",
+  "memory_embedder": "qwen3-embedding:0.6b"
+}
