@@ -33,74 +33,67 @@ flowchart LR
 
 ## Walkthrough 1: 60-second CLI demo (live-tested on `v0.4.3`)
 
-### Step 1 — Download and verify the `v0.4.3` Linux `x86_64` binary
+### Quickest path — run the bundled demo script
+
+```sh
+./scripts/demo.sh                 # auto-downloads & verifies v0.4.3, prints formatted story
+./scripts/demo.sh --keep ./demo   # keep the store directory to explore interactively
+./scripts/demo.sh --raw           # also print the raw recall JSON payload
+```
+
+### Manual step-by-step commands
+
+#### Step 1 — Install and verify the `v0.4.3` Linux `x86_64` binary
 
 ```sh
 mkdir -p ~/sj-demo && cd ~/sj-demo
 base=https://github.com/epappas/sj-benchmarks/releases/download/v0.4.3
 name=sj-0.4.3-x86_64-unknown-linux-gnu
-curl -fsSLO "$base/$name.tar.gz"
-curl -fsSLO "$base/SHA256SUMS"
-sha256sum -c SHA256SUMS
-tar -xzf "$name.tar.gz"
+curl -fsSLO "$base/$name.tar.gz" && curl -fsSLO "$base/SHA256SUMS"
+sha256sum -c SHA256SUMS && tar -xzf "$name.tar.gz"
 export PATH="$PWD/$name:$PATH"
 ```
 
 *(For Linux `aarch64` GPU hosts, substitute `sj-gpu-0.4.3-aarch64-unknown-linux-gnu.tar.gz` and `SHA256SUMS.gpu`; see [Reproducibility](reproducibility.md#prebuilt-v043-release-assets-and-checksums).)*
 
-### Step 2 — Initialize a local store
+#### Step 2 — Initialize a local store
 
-`--state <dir>` always precedes the command name:
+Setting `SJ_STATE` to an absolute path avoids repeating `--state` on every command. Use [`examples/quickstart/schema.json`](../examples/quickstart/schema.json):
 
 ```sh
-cat > schema.json <<'JSON'
-{
-  "entityTypes": {"names": ["Customer"]},
-  "predicates": [
-    {
-      "predicate": {"id": "delivery_address", "version": 1},
-      "subjectTypes": ["Customer"],
-      "literals": {"types": ["LITERAL_TYPE_STRING"]},
-      "cardinality": "CARDINALITY_SINGLE"
-    }
-  ]
-}
-JSON
-
-sjctl --state ./store init --schema schema.json
+export SJ_STATE="$PWD/store"
+sjctl init --schema /path/to/sj-benchmarks/examples/quickstart/schema.json
 ```
 
-### Step 3 — Remember a cited fact, then atomically correct it
+#### Step 3 — Remember a cited fact, then atomically correct it
 
 ```sh
-sjctl --state ./store remember \
+sjctl remember \
   --subject "Acme Corp" --subject-type Customer \
   --predicate delivery_address \
   --value "100 Harbor Way, Boston" \
   --quote "Customer confirmed delivery address: 100 Harbor Way, Boston." \
   --source-label "ticket-1042.txt" > v1.json
 
-CLAIM_V1=$(python3 -c 'import json; print(json.load(open("v1.json"))["claimId"])')
-SNAP_V1=$(python3 -c 'import json; print(json.load(open("v1.json"))["snapshot"])')
-
-sjctl --state ./store remember \
+# Replace <CLAIM_V1> with claimId from v1.json
+sjctl remember \
   --subject "Acme Corp" \
   --predicate delivery_address \
   --value "42 Canal St, Austin" \
   --quote "Moving HQ: ship all future orders to 42 Canal St, Austin." \
   --source-label "email-2026-06.txt" \
-  --replaces "$CLAIM_V1" \
-  --reason "Customer relocated headquarters" > v2.json
+  --replaces <CLAIM_V1> \
+  --reason "Customer relocated headquarters"
 ```
 
-### Step 4 — Recall latest truth, lineage, and time-travel as-of `v1`
+#### Step 4 — Recall latest truth, lineage, and time-travel as-of `v1`
 
 ```sh
-# Latest view: returns Austin as standing claim + Boston under retracted[] with SHA-256 evidence
-sjctl --state ./store recall --query "Acme Corp" | python3 -m json.tool
+# Latest view: Austin standing + Boston retracted with replacement link & SHA-256 quotes
+sjctl recall --query "Acme Corp"
 
-# Time-travel view: returns Boston as standing claim with retracted: []
-sjctl --state ./store recall --query "Acme Corp" --snapshot "$SNAP_V1" | python3 -m json.tool
+# Time-travel view: pass snapshot from v1.json -> returns Boston with retracted: []
+sjctl recall --query "Acme Corp" --snapshot <SNAP_V1>
 ```
 
 Example excerpt returned by `sjctl --state ./store recall --query "Acme Corp"`:

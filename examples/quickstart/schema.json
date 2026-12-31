@@ -1,0 +1,13 @@
+{
+  "entityTypes": {
+    "names": ["Customer"]
+  },
+  "predicates": [
+    {
+      "predicate": { "id": "delivery_address", "version": 1 },
+      "subjectTypes": ["Customer"],
+      "literals": { "types": ["LITERAL_TYPE_STRING"] },
+      "cardinality": "CARDINALITY_SINGLE"
+    }
+  ]
+}

@@ -83,61 +83,20 @@ tar -tzf sj-0.4.3-longmemeval-v2-small-submission.tar.gz | grep per_question.jso
 
 ## Runbook 2: Smoke-test the shipped `v0.4.3` binary and MCP schema
 
-**Goal:** Independently verify the shipped Linux `x86_64` binary checksums, live citations/retractions/as-of time travel, and the exact `3,011 B` 2-tool MCP schema.
+**Goal:** Independently verify the shipped Linux `x86_64` binary checksums, live citations/retractions/as-of time travel, and the exact `3,011 B` 2-tool MCP schema in one command.
 
 ```sh
-(
-  set -eu
-  work="$(mktemp -d)" && cd "$work"
-  base=https://github.com/epappas/sj-benchmarks/releases/download/v0.4.3
-  name=sj-0.4.3-x86_64-unknown-linux-gnu
-  curl -fsSLO "$base/$name.tar.gz"
-  curl -fsSLO "$base/SHA256SUMS"
-  sha256sum -c SHA256SUMS
-  tar -xzf "$name.tar.gz"
-  SJ="./$name/sjctl"
-
-  cat > schema.json <<'JSON'
-  {"entityTypes":{"names":["Customer"]},"predicates":[{"predicate":{"id":"delivery_address","version":1},"subjectTypes":["Customer"],"literals":{"types":["LITERAL_TYPE_STRING"]},"cardinality":"CARDINALITY_SINGLE"}]}
-JSON
-  "$SJ" --state ./store init --schema schema.json
-
-  "$SJ" --state ./store remember --subject "Acme Corp" --subject-type Customer \
-    --predicate delivery_address --value "100 Harbor Way, Boston" \
-    --quote "Customer confirmed delivery address: 100 Harbor Way, Boston." \
-    --source-label "ticket-1042.txt" > v1.json
-
-  CLAIM_V1=$(python3 -c 'import json; print(json.load(open("v1.json"))["claimId"])')
-  SNAP_V1=$(python3 -c 'import json; print(json.load(open("v1.json"))["snapshot"])')
-
-  "$SJ" --state ./store remember --subject "Acme Corp" \
-    --predicate delivery_address --value "42 Canal St, Austin" \
-    --quote "Moving HQ: ship all future orders to 42 Canal St, Austin." \
-    --source-label "email-2026-06.txt" \
-    --replaces "$CLAIM_V1" --reason "Customer relocated headquarters" > v2.json
-
-  # Verify latest recall (Austin active + Boston retracted with replacement link + SHA-256 quotes)
-  "$SJ" --state ./store recall --query "Acme Corp" > latest.json
-  # Verify as-of snapshot recall (Boston active, retracted empty)
-  "$SJ" --state ./store recall --query "Acme Corp" --snapshot "$SNAP_V1" > hist.json
-
-  python3 - <<'PY'
-import json
-latest = json.load(open("latest.json"))
-hist = json.load(open("hist.json"))
-assert latest["results"][0]["claims"][0]["object"] == "42 Canal St, Austin"
-assert latest["results"][0]["retracted"][0]["object"] == "100 Harbor Way, Boston"
-assert hist["results"][0]["claims"][0]["object"] == "100 Harbor Way, Boston"
-assert hist["results"][0]["retracted"] == []
-print("[OK] Live citation, retraction lineage, and as-of snapshot verified.")
-PY
-
-  # Verify exact 2-tool MCP --toolset agent schema size (3,011 bytes)
-  printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"audit","version":"1"}}}\n{"jsonrpc":"2.0","method":"notifications/initialized"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' \
-    | "$SJ" --state ./store mcp --toolset agent \
-    | python3 -c 'import sys, json; t=json.loads(list(sys.stdin)[-1])["result"]["tools"]; raw=json.dumps(t,separators=(",",":")); assert [x["name"] for x in t]==["recall","remember"] and len(raw)==3011, (t, len(raw)); print(f"[OK] MCP --toolset agent verified: {len(t)} tools, {len(raw)} compact bytes")'
-)
+./scripts/demo.sh --verify-mcp
 ```
+
+*(On Linux `aarch64` GPU hosts or with a local binary, pass `--sjctl /path/to/sjctl`. Add `--keep ./smoke-store` to inspect the resulting Format-3 store directory afterward, or `--raw` to inspect full JSON output.)*
+
+**What `./scripts/demo.sh --verify-mcp` asserts (fails closed on any mismatch):**
+
+1. **Release integrity:** Downloads `sj-0.4.3-x86_64-unknown-linux-gnu.tar.gz` and `SHA256SUMS` into `${XDG_CACHE_HOME:-$HOME/.cache}/spacejar/v0.4.3` (when `sjctl` is not already cached) and checks `sha256sum -c SHA256SUMS`.
+2. **Store lifecycle & citations:** Initializes a fresh Format-3 store with [`examples/quickstart/schema.json`](../examples/quickstart/schema.json), stores a cited address (`Boston`), and atomically replaces it (`Austin`) with a retraction reason and replacement UUID.
+3. **Recall & time-travel assertions:** Verifies latest `recall` returns `42 Canal St, Austin` as standing and `100 Harbor Way, Boston` under `retracted[]` with SHA-256 quotes, and `--snapshot <v1>` returns `100 Harbor Way, Boston` with `retracted: []`.
+4. **MCP schema parity:** Runs a live JSON-RPC `initialize` + `tools/list` session against `sjctl mcp --toolset agent` and asserts exact tool names `['recall', 'remember']` in `3,011` compact JSON bytes.
 
 ---
 

@@ -97,49 +97,53 @@ Each benchmark tests a different layer of agent memory. The table summarizes **w
 
 ## How to use SpaceJar
 
-### 1. Run a 60-second local demo (CLI — zero daemon, zero API keys)
-
-This downloads the verified `v0.4.3` Linux `x86_64` binary, stores a cited customer address, **atomically corrects it**, recalls both the current truth and retraction lineage with SHA-256 quotes, and **time-travels** back to the original snapshot:
+### 1. Run the 60-second local demo (zero daemon, zero API keys)
 
 ```sh
-(
-  set -eu
-  work="$(mktemp -d)" && cd "$work"
-  base=https://github.com/epappas/sj-benchmarks/releases/download/v0.4.3
-  name=sj-0.4.3-x86_64-unknown-linux-gnu
-  curl -fsSLO "$base/$name.tar.gz" && curl -fsSLO "$base/SHA256SUMS"
-  sha256sum -c SHA256SUMS
-  tar -xzf "$name.tar.gz"
-  SJ="./$name/sjctl"
-
-  cat > schema.json <<'JSON'
-  {"entityTypes":{"names":["Customer"]},"predicates":[{"predicate":{"id":"delivery_address","version":1},"subjectTypes":["Customer"],"literals":{"types":["LITERAL_TYPE_STRING"]},"cardinality":"CARDINALITY_SINGLE"}]}
-JSON
-  "$SJ" --state ./store init --schema schema.json
-
-  # 1. Remember a fact with its exact source quote
-  "$SJ" --state ./store remember --subject "Acme Corp" --subject-type Customer \
-    --predicate delivery_address --value "100 Harbor Way, Boston" \
-    --quote "Customer confirmed delivery address: 100 Harbor Way, Boston." \
-    --source-label "ticket-1042.txt" > v1.json
-
-  CLAIM_V1=$(python3 -c 'import json; print(json.load(open("v1.json"))["claimId"])')
-  SNAP_V1=$(python3 -c 'import json; print(json.load(open("v1.json"))["snapshot"])')
-
-  # 2. Atomically correct it (retracts v1 with reason + replacement link)
-  "$SJ" --state ./store remember --subject "Acme Corp" \
-    --predicate delivery_address --value "42 Canal St, Austin" \
-    --quote "Moving HQ: ship all future orders to 42 Canal St, Austin." \
-    --source-label "email-2026-06.txt" \
-    --replaces "$CLAIM_V1" --reason "Customer relocated headquarters" > v2.json
-
-  # 3. Recall latest truth + retraction history + SHA-256 evidence
-  "$SJ" --state ./store recall --query "Acme Corp" | python3 -m json.tool
-
-  # 4. Time-travel as-of snapshot v1 (returns the Boston address, retracted=[])
-  "$SJ" --state ./store recall --query "Acme Corp" --snapshot "$SNAP_V1" | python3 -m json.tool
-)
+git clone https://github.com/epappas/sj-benchmarks.git && cd sj-benchmarks
+./scripts/demo.sh
 ```
+
+`scripts/demo.sh` downloads and SHA-256-verifies the `v0.4.3` Linux `x86_64` binary (cached locally after the first run), initializes a temporary store, stores a cited customer address, atomically corrects it, recalls both current truth and retraction history, and time-travels back to snapshot `v1`:
+
+```text
+▸ 4. Recall latest truth + full retraction lineage + SHA-256 citations
+  ● standing  delivery_address = "42 Canal St, Austin"
+    quote: "Moving HQ: ship all future orders to 42 Canal St, Austin." [28:85] sha256:a156692eb03a…
+  ○ retracted delivery_address = "100 Harbor Way, Boston"  (Customer relocated headquarters)
+    quote: "Customer confirmed delivery address: 100 Harbor Way, Boston." [26:86] sha256:0aa6d44a6908…
+
+▸ 5. Time-travel as-of snapshot v1 (before the relocation)
+  ● standing  delivery_address = "100 Harbor Way, Boston"
+    quote: "Customer confirmed delivery address: 100 Harbor Way, Boston." [26:86] sha256:0aa6d44a6908…
+  ○ retracted: none
+```
+
+Under the hood, the entire workflow is four `sjctl` commands:
+
+```sh
+export SJ_STATE="$PWD/store"
+sjctl init --schema examples/quickstart/schema.json
+
+# 1. Remember a cited fact
+sjctl remember --subject "Acme Corp" --subject-type Customer \
+  --predicate delivery_address --value "100 Harbor Way, Boston" \
+  --quote "Customer confirmed delivery address: 100 Harbor Way, Boston."
+
+# 2. Atomically correct it (retracts v1 with reason + new source quote)
+sjctl remember --subject "Acme Corp" \
+  --predicate delivery_address --value "42 Canal St, Austin" \
+  --quote "Moving HQ: ship all future orders to 42 Canal St, Austin." \
+  --replaces <CLAIM_ID> --reason "Customer relocated headquarters"
+
+# 3. Recall latest truth + full retraction history + SHA-256 quotes
+sjctl recall --query "Acme Corp"
+
+# 4. Time-travel as-of snapshot v1
+sjctl recall --query "Acme Corp" --snapshot <SNAPSHOT_V1>
+```
+
+Pass `--keep ./my-demo` to inspect the store interactively afterward, or `--raw` to print the full JSON response.
 
 ### 2. Attach SpaceJar to an AI coding agent over MCP (`3,011 B` schema)
 
