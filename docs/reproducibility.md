@@ -2,6 +2,8 @@
 
 # How to audit and reproduce this repository
 
+For full copy-pasteable walkthroughs (offline audit, binary smoke test, LongMemEval-S/V2 and MemoryArena reruns), see the **[Step-by-step validation & reproduction runbooks](runbooks.md)** and **[Getting Started](getting-started.md)**.
+
 Run from the root of the repository with Python 3.10+ and assertions enabled. No API keys, model downloads or third-party packages are required for local verification.
 
 ```sh
@@ -56,7 +58,7 @@ Apache-2.0 Linux binaries (built in `rust:1.97.0-bookworm`, `glibc 2.36`, zero l
 
 ## Rerunning paid benchmarks
 
-The CLI smoke test in the [README](../README.md#try-the-cli) verifies the v0.4.3 x86-64 CPU binary only. Reproducing end-to-end scores requires the matching engine release, upstream datasets and environment dependencies (`MEMORYARENA_REPO` with `faiss-cpu` and `pyserini` for Travel, Search and WebShop), local Ollama models and paid evaluation API credentials (`OPENROUTER_API_KEY`).
+The CLI smoke test in the [README](../README.md#how-to-use-spacejar) verifies the v0.4.3 x86-64 CPU binary only. Reproducing end-to-end scores requires the matching engine release, upstream datasets and environment dependencies (`MEMORYARENA_REPO` with `faiss-cpu` and `pyserini` for Travel, Search and WebShop), local Ollama models and paid evaluation API credentials (`OPENROUTER_API_KEY`).
 
 Note that running the Math example below with the v0.4.3 binary changes the engine from the committed v0.4.2 receipt:
 

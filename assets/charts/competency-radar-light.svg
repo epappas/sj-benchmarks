@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="592" viewBox="0 0 960 592" role="img"><title>Where SpaceJar leads — and where ANN stays faster</title><desc>Six head-to-head competencies measured on the same host and datasets: SpaceJar vs Qdrant v1.13.6 HNSW.</desc>
+<rect x="1.00" y="1.00" width="958.00" height="590.00" rx="14" fill="#ffffff" stroke="#dde4ec"/>
+<text x="32.00" y="38.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">00    /    SYSTEM COMPETENCIES      •      HEAD-TO-HEAD MEASURED AXES</text>
+<text x="32.00" y="78.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">Where SpaceJar leads — and where ANN stays faster</text>
+<rect x="32.00" y="102.00" width="22.00" height="12.00" rx="2" fill="#00695f" stroke="none"/>
+<text x="62.00" y="114.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="start">SpaceJar</text>
+<line x1="174.00" y1="108.00" x2="204.00" y2="108.00" stroke="#47586e" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="214.00" y="114.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Qdrant v1.13.6 HNSW (head-to-head baseline)</text>
+<polygon points="272.00,299.20 295.21,312.60 295.21,339.40 272.00,352.80 248.79,339.40 248.79,312.60" fill="none" fill-opacity="0.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<polygon points="272.00,272.40 318.42,299.20 318.42,352.80 272.00,379.60 225.58,352.80 225.58,299.20" fill="none" fill-opacity="0.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<polygon points="272.00,245.60 341.63,285.80 341.63,366.20 272.00,406.40 202.37,366.20 202.37,285.80" fill="none" fill-opacity="0.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<polygon points="272.00,218.80 364.84,272.40 364.84,379.60 272.00,433.20 179.16,379.60 179.16,272.40" fill="none" fill-opacity="0.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<polygon points="272.00,192.00 388.05,259.00 388.05,393.00 272.00,460.00 155.95,393.00 155.95,259.00" fill="none" fill-opacity="0.00" stroke="#dde4ec" stroke-width="1.2" stroke-dasharray="none"/>
+<line x1="272.00" y1="326.00" x2="272.00" y2="192.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<line x1="272.00" y1="326.00" x2="388.05" y2="259.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<line x1="272.00" y1="326.00" x2="388.05" y2="393.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<line x1="272.00" y1="326.00" x2="272.00" y2="460.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<line x1="272.00" y1="326.00" x2="155.95" y2="393.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<line x1="272.00" y1="326.00" x2="155.95" y2="259.00" stroke="#dde4ec" stroke-width="1.0" stroke-dasharray="none"/>
+<polygon points="272.00,287.71 316.56,300.27 327.99,358.33 272.00,452.88 201.81,366.52 155.95,259.00" fill="#f1f5f9" fill-opacity="0.35" stroke="#47586e" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polygon points="272.00,192.00 370.36,269.21 345.67,368.53 272.00,455.99 155.95,393.00 182.14,274.12" fill="#00695f" fill-opacity="0.22" stroke="#00695f" stroke-width="3.0" stroke-dasharray="none"/>
+<circle cx="272.00" cy="287.71" r="4.5" stroke="#47586e" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="316.56" cy="300.27" r="4.5" stroke="#47586e" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="327.99" cy="358.33" r="4.5" stroke="#47586e" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="272.00" cy="452.88" r="4.5" stroke="#47586e" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="201.81" cy="366.52" r="4.5" stroke="#47586e" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="155.95" cy="259.00" r="4.5" stroke="#47586e" stroke-width="2.5" fill="#ffffff"/>
+<circle cx="272.00" cy="192.00" r="5.0" stroke="#00695f" stroke-width="2.5" fill="#00695f"/>
+<circle cx="370.36" cy="269.21" r="5.0" stroke="#00695f" stroke-width="2.5" fill="#00695f"/>
+<circle cx="345.67" cy="368.53" r="5.0" stroke="#00695f" stroke-width="2.5" fill="#00695f"/>
+<circle cx="272.00" cy="455.99" r="5.0" stroke="#00695f" stroke-width="2.5" fill="#00695f"/>
+<circle cx="155.95" cy="393.00" r="5.0" stroke="#00695f" stroke-width="2.5" fill="#00695f"/>
+<circle cx="182.14" cy="274.12" r="5.0" stroke="#00695f" stroke-width="2.5" fill="#00695f"/>
+<text x="297.21" y="289.80" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">40%</text>
+<text x="320.42" y="249.60" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">80%</text>
+<text x="333.02" y="222.50" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">100%</text>
+<text x="272.00" y="164.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Contracts (C1–C7)</text>
+<text x="402.04" y="255.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="start">Multi-Hop</text>
+<text x="402.04" y="272.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">2Wiki All@10</text>
+<text x="402.04" y="389.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="start">Multi-Hop QA</text>
+<text x="402.04" y="406.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">2Wiki 14B F1</text>
+<text x="272.00" y="484.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Chat Recall (LME-S R@10)</text>
+<text x="141.96" y="389.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="end">Filtered</text>
+<text x="141.96" y="406.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end">50k E2E</text>
+<text x="141.96" y="255.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="end">Unfiltered</text>
+<text x="141.96" y="272.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end">50k E2E</text>
+<line x1="526.00" y1="136.00" x2="526.00" y2="514.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548.00" y="156.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Measured axis</text>
+<text x="832.00" y="156.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">SpaceJar</text>
+<text x="926.00" y="156.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">Qdrant</text>
+<line x1="548.00" y1="168.00" x2="926.00" y2="168.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="548.00" y="196.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Contracts (C1–C7)</text>
+<text x="832.00" y="196.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">100%</text>
+<text x="926.00" y="196.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">29%</text>
+<text x="548.00" y="213.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">7/7 vs 2/7 self-hosted checks</text>
+<text x="548.00" y="243.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Multi-Hop Recall</text>
+<text x="832.00" y="243.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">84.8%</text>
+<text x="926.00" y="243.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">38.4%</text>
+<text x="548.00" y="260.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">All-evidence@10 · 12,576 Qs</text>
+<text x="548.00" y="290.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Multi-Hop QA F1</text>
+<text x="832.00" y="290.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">63.5%</text>
+<text x="926.00" y="290.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">48.3%</text>
+<text x="548.00" y="307.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Token F1 · local 14B · n=500</text>
+<text x="548.00" y="337.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Chat Recall</text>
+<text x="832.00" y="337.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">97.0%</text>
+<text x="926.00" y="337.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">94.7%</text>
+<text x="548.00" y="354.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">Recall@10 · 500 Qs · chunked</text>
+<text x="548.00" y="384.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Filtered 50k E2E</text>
+<text x="832.00" y="384.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">100%</text>
+<text x="926.00" y="384.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">60%</text>
+<text x="548.00" y="401.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">1.76 ms vs 2.91 ms (10% filter)</text>
+<text x="548.00" y="431.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start">Unfiltered 50k E2E</text>
+<text x="832.00" y="431.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">77%</text>
+<text x="926.00" y="431.00" fill="#172335" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end">100%</text>
+<text x="548.00" y="448.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start">4.21 ms (1.00 R@10) vs 3.26 ms</text>
+<rect x="548.00" y="474.00" width="378.00" height="34.00" rx="6" fill="#d5f3ed" stroke="none"/>
+<text x="737.00" y="496.00" fill="#00695f" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">SJ also: 18/18 KVM · 22/22 LazyFS · 3 KB MCP</text>
+<line x1="32.00" y1="528.00" x2="928.00" y2="528.00" stroke="#dde4ec" stroke-width="1" stroke-dasharray="none"/>
+<text x="32.00" y="553.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Speed axes use min_ms / sys_ms (E2E p50). Server-only 50k unfiltered: 1.25 ms Qdrant vs 3.90 ms SJ exact.</text>
+<text x="32.00" y="575.00" fill="#47586e" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">All 6 axes come from head-to-head runs on the same host and datasets (docs/benchmarks.md).</text>
+</svg>

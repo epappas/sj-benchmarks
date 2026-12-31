@@ -2,7 +2,7 @@
 
 # LongMemEval-V2 Small
 
-**The verified mode improved accuracy by 9.76 percentage points at 24.8 times the mean memory-query latency.** Both modes used SpaceJar v0.4.3 (`a247c5de`) on the same 100 web and 100 enterprise trajectories. The fixed reader was Qwen3.5-9B and the judge was GPT-5.2.
+**LongMemEval-V2 Small evaluates whether an agent can remember 200 multi-step Web and Enterprise UI trajectories and spot flawed premises across 1–200 s query latency budgets.** SpaceJar v0.4.3 (`a247c5de`) lifted the log-budget LAFS score by **+8.3175 points** (`64.0823` vs `55.7648` reference — 2.95× the `+2.823` gain of the `#1` published Small leaderboard entry in our `2026-12-30` snapshot; official listing pending). The verified mode improved accuracy by 9.76 percentage points at 24.8 times the mean memory-query latency over the exact same stored history per domain. The fixed reader was Qwen3.5-9B and the judge was GPT-5.2.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/v2-frontier-dark.svg">
@@ -71,4 +71,4 @@ The `verified` mode exceeds AgentRunbook-R (58.6% at 26.9 s) on both axes. Agent
 
 ## Files and verification
 
-[System card and exact `--memory-config-path` overrides](../results/longmemeval-v2-small/SYSTEM_DESCRIPTION.md) · [Aggregated receipts](../results/longmemeval-v2-small/) · [Single-file adapter](../scripts/longmemeval-v2/spacejar_memory.py) · [Release archive with all 902 per-question logs](https://github.com/epappas/sj-benchmarks/releases/tag/v0.4.3) · [Reproducibility and pins](reproducibility.md)
+[Step-by-step audit and rerun runbooks](runbooks.md#runbook-3-re-run-longmemeval-s-and-longmemeval-v2-small) · [System card and exact `--memory-config-path` overrides](../results/longmemeval-v2-small/SYSTEM_DESCRIPTION.md) · [Aggregated receipts](../results/longmemeval-v2-small/) · [Single-file adapter](../scripts/longmemeval-v2/spacejar_memory.py) · [Release archive with all 902 per-question logs](https://github.com/epappas/sj-benchmarks/releases/tag/v0.4.3) · [Reproducibility and pins](reproducibility.md)

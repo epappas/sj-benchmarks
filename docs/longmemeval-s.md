@@ -2,7 +2,7 @@
 
 # LongMemEval-S
 
-**459 of 500 answers were correct (91.80%, 95% Wilson CI 89.06% to 93.90%).** SpaceJar v0.4.2 (`270729da`) retrieved all required sessions in the top 15 for 458 of 470 answerable questions (97.45%, and 98.30% at top 20). The reader answered 432 of 470 answerable questions and 27 of 30 abstention questions correctly.
+**459 of 500 answers were correct (91.80% micro, 95% Wilson CI 89.06% to 93.90%; 91.64% 6-category macro across all 500 questions, 91.73% across the 470 answerable questions).** LongMemEval-S tests whether an AI assistant can remember facts, preference updates, multi-session links, temporal order and unanswerable gaps across ~115k-token conversation histories. SpaceJar v0.4.2 (`270729da`) retrieved all required sessions in the top 15 for 458 of 470 answerable questions (97.45%, and 98.30% at top 20) with **$0 in ingest LLM charges**. The reader answered 432 of 470 answerable questions and 27 of 30 abstention questions correctly.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/s-categories-dark.svg">
@@ -71,4 +71,4 @@ The `n=100` lossless sample scored 96.00% (95% Wilson CI 90.16% to 98.43%), wher
 
 ## Files and verification
 
-[Raw reader and judge logs](../results/longmemeval-s/) · [Official upstream submission file](../results/longmemeval-s/lme500_qwen3_full15_gpt5mini_high_official_submission.jsonl) · [Negative ablation summaries](../results/longmemeval-s/ablations/) · [Evaluation harness](../scripts/longmemeval/) · [Local GPU controls and system report](benchmarks.md)
+[Step-by-step audit and rerun runbooks](runbooks.md#runbook-3-re-run-longmemeval-s-and-longmemeval-v2-small) · [Raw reader and judge logs](../results/longmemeval-s/) · [Official upstream submission file](../results/longmemeval-s/lme500_qwen3_full15_gpt5mini_high_official_submission.jsonl) · [Negative ablation summaries](../results/longmemeval-s/ablations/) · [Evaluation harness](../scripts/longmemeval/) · [Local GPU controls and system report](benchmarks.md)

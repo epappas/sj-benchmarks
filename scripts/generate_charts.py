@@ -45,7 +45,9 @@ for line in report.splitlines():
         matrix.append([v.strip().replace("**", "").split()[0] for v in line.strip("|").split("|")[2:]])
 assert len(matrix) == 8 and all(len(row) == 9 for row in matrix)
 assert all(row[0] == "PASS" for row in matrix[:7]) and matrix[7] == ["CAVEAT"] * 9
-assert "11.08" in report and "18/18" in report and "22/22" in report
+assert sum(1 for row in matrix[:7] if row[2] == "PASS") == 2
+for token in ("11.08", "18/18", "22/22", "84.76%", "38.40%", "63.48%", "48.25%", "97.01%", "94.69%", "1.76", "2.91", "4.21", "3.26", "1.25", "3.90"):
+    assert token in report, f"Missing expected benchmark figure in docs/benchmarks.md: {token}"
 assert "3,011" in (ROOT / "README.md").read_text(encoding="utf-8")
 
 class Chart:
@@ -60,6 +62,11 @@ class Chart:
 
     def line(self, x, y, u, v, c="grid", w=1, dash="none"):
         self.parts.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{u:.2f}" y2="{v:.2f}" stroke="{p[c]}" stroke-width="{w}" stroke-dasharray="{dash}"/>')
+
+    def polygon(self, pts, fill="none", fill_opacity=1.0, stroke="grid", w=1, dash="none"):
+        coord = " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
+        fill_col = "none" if fill == "none" else p[fill]
+        self.parts.append(f'<polygon points="{coord}" fill="{fill_col}" fill-opacity="{fill_opacity:.2f}" stroke="{p[stroke]}" stroke-width="{w}" stroke-dasharray="{dash}"/>')
 
     def dot(self, x, y, c="brand", r=6, open_circle=False):
         self.parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" stroke="{p[c]}" stroke-width="2.5" fill="{p["bg" if open_circle else c]}"/>')
@@ -76,6 +83,95 @@ class Chart:
                 sys.exit(f"Stale figure: {target}")
         else:
             target.write_text(svg, encoding="utf-8")
+
+def make_radar():
+    sj_c = 100.0 * sum(1 for row in matrix[:7] if row[0] == "PASS") / 7.0
+    qd_c = 100.0 * sum(1 for row in matrix[:7] if row[2] == "PASS") / 7.0
+    axes = [
+        ("Contracts (C1–C7)", ["Contracts", "(C1–C7)"], sj_c, qd_c, "100%", "29%", "7/7 vs 2/7 self-hosted checks"),
+        ("Multi-Hop Recall", ["Multi-Hop", "2Wiki All@10"], 84.76, 38.40, "84.8%", "38.4%", "All-evidence@10 · 12,576 Qs"),
+        ("Multi-Hop QA F1", ["Multi-Hop QA", "2Wiki 14B F1"], 63.48, 48.25, "63.5%", "48.3%", "Token F1 · local 14B · n=500"),
+        ("Chat Recall", ["Chat Recall", "(LME-S R@10)"], 97.01, 94.69, "97.0%", "94.7%", "Recall@10 · 500 Qs · chunked"),
+        ("Filtered 50k E2E", ["Filtered", "50k E2E"], 100.0, 100.0 * 1.76 / 2.91, "100%", "60%", "1.76 ms vs 2.91 ms (10% filter)"),
+        ("Unfiltered 50k E2E", ["Unfiltered", "50k E2E"], 100.0 * 3.26 / 4.21, 100.0, "77%", "100%", "4.21 ms (1.00 R@10) vs 3.26 ms"),
+    ]
+    g = Chart(592, "00    /    SYSTEM COMPETENCIES      •      HEAD-TO-HEAD MEASURED AXES",
+              "Where SpaceJar leads — and where ANN stays faster",
+              "Six head-to-head competencies measured on the same host and datasets: SpaceJar vs Qdrant v1.13.6 HNSW.")
+    g.rect(32, 102, 22, 12, "brand", 2)
+    g.t(62, 114, "SpaceJar", 16, "brand", 700)
+    g.line(174, 108, 204, 108, "muted", 2.5, "6 4")
+    g.t(214, 114, "Qdrant v1.13.6 HNSW (head-to-head baseline)", 16, "muted")
+
+    cx, cy, R = 272.0, 326.0, 134.0
+    angles = [math.radians(-90 + 60 * i) for i in range(6)]
+    def pt(i, pct):
+        rad = R * pct / 100.0
+        return (cx + rad * math.cos(angles[i]), cy + rad * math.sin(angles[i]))
+
+    for ring in (20, 40, 60, 80, 100):
+        g.polygon([pt(i, ring) for i in range(6)], "none", 0.0, "grid", 1.2 if ring == 100 else 1.0)
+    for i in range(6):
+        ex, ey = pt(i, 100)
+        g.line(cx, cy, ex, ey, "grid", 1.0)
+
+    qd_pts = [pt(i, ax[3]) for i, ax in enumerate(axes)]
+    sj_pts = [pt(i, ax[2]) for i, ax in enumerate(axes)]
+    g.polygon(qd_pts, "panel", 0.35, "muted", 2.2, "6 4")
+    g.polygon(sj_pts, "brand", 0.22, "brand", 3.0)
+    for x, y in qd_pts:
+        g.dot(x, y, "muted", 4.5, True)
+    for x, y in sj_pts:
+        g.dot(x, y, "brand", 5.0)
+
+    # Ring scale labels cleanly placed along -60 deg bisector using true hexagon apothem R * cos(30°)
+    tick_ang = math.radians(-60)
+    apothem = R * math.cos(math.radians(30))
+    for ring in (40, 80, 100):
+        rad = apothem * ring / 100.0
+        dx = 3.0 if ring == 100 else 2.0
+        dy = -3.0 if ring == 100 else 4.0
+        g.t(cx + rad * math.cos(tick_ang) + dx, cy + rad * math.sin(tick_ang) + dy, f"{ring}%", 11, "muted")
+
+    # Outer radar vertex labels (manually verified zero-overlap positions)
+    label_pos = [
+        (cx, cy - R - 28, "middle"),      # 0: top
+        (cx + R * 0.866 + 14, cy - R * 0.5 - 4, "start"),   # 1: top-right
+        (cx + R * 0.866 + 14, cy + R * 0.5 - 4, "start"),   # 2: bottom-right
+        (cx, cy + R + 24, "middle"),      # 3: bottom
+        (cx - R * 0.866 - 14, cy + R * 0.5 - 4, "end"),     # 4: bottom-left
+        (cx - R * 0.866 - 14, cy - R * 0.5 - 4, "end"),     # 5: top-left
+    ]
+    for i, ax in enumerate(axes):
+        lx, ly, anc = label_pos[i]
+        l1, l2 = ax[1]
+        if i in (0, 3):
+            g.t(lx, ly, f"{l1} {l2}", 14, "ink", 700, anc)
+        else:
+            g.t(lx, ly, l1, 14, "ink", 700, anc)
+            g.t(lx, ly + 17, l2, 13, "muted", 400, anc)
+
+    # Right-hand measured axis breakdown
+    g.line(526, 136, 526, 514, "grid", 1)
+    g.t(548, 156, "Measured axis", 15, "muted", 700)
+    g.t(832, 156, "SpaceJar", 15, "brand", 700, "end")
+    g.t(926, 156, "Qdrant", 15, "muted", 700, "end")
+    g.line(548, 168, 926, 168, "grid", 1)
+
+    for i, (name, _, _, _, sj_str, qd_str, sub) in enumerate(axes):
+        yy = 196 + i * 47
+        g.t(548, yy, name, 15, "ink", 700)
+        g.t(832, yy, sj_str, 15, "brand" if i < 5 else "ink", 700, "end")
+        g.t(926, yy, qd_str, 15, "ink" if i == 5 else "muted", 700 if i == 5 else 400, "end")
+        g.t(548, yy + 17, sub, 13, "muted")
+
+    g.rect(548, 474, 378, 34, "tint", 6)
+    g.t(737, 496, "SJ also: 18/18 KVM · 22/22 LazyFS · 3 KB MCP", 12.5, "brand", 700, "middle")
+
+    g.line(32, 528, 928, 528, "grid", 1)
+    g.t(32, 553, "Speed axes use min_ms / sys_ms (E2E p50). Server-only 50k unfiltered: 1.25 ms Qdrant vs 3.90 ms SJ exact.", 14, "muted")
+    g.t(32, 575, "All 6 axes come from head-to-head runs on the same host and datasets (docs/benchmarks.md).", 14, "muted")
+    g.save("competency-radar")
 
 def make_frontier():
     lafs = ov["lafs"]
@@ -303,6 +399,6 @@ for theme, colors in {
     "dark": ["#101822", "#f1f6fc", "#b0bfd0", "#53dfc7", "#163c3b", "#324152", "#1c2938", "#ffb571", "#442d1c"],
 }.items():
     p = dict(zip("bg ink muted brand tint grid panel warn amber".split(), colors))
-    for draw in [make_frontier, make_categories, make_strip, make_arena, make_matrix]:
+    for draw in [make_radar, make_frontier, make_categories, make_strip, make_arena, make_matrix]:
         draw()
-print("Checked 10 SVGs." if args.check else "Generated 10 SVGs.")
+print("Checked 12 SVGs." if args.check else "Generated 12 SVGs.")

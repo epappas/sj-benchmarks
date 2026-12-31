@@ -2,7 +2,7 @@
 
 # ZexueHe/MemoryArena
 
-**The largest peak reduction was in Search, where both systems answered only one final question correctly.** This paired study covers 170 sessions (1,191 chained tasks per arm) across all five official `ZexueHe/MemoryArena` environments. The control in every cohort is verbatim upstream `memoryarena_dense_rag` (2,048-token chunking, `top_k=3`) using the same local memory embedder within each pair.
+**MemoryArena tests whether memory actually helps an AI agent finish chained, interdependent tasks rather than answering standalone trivia.** Across 170 paired sessions (1,191 chained tasks per arm) covering all five official environments, SpaceJar reduced peak memory tokens in every cohort, won decisively on Group Travel Planner and Formal Reasoning Math, tied on Physics and Progressive Search (where both arms solved 1/30 chains with GPT-4.1 mini), and trailed on WebShop. The control in every cohort is verbatim upstream `memoryarena_dense_rag` (2,048-token chunking, `top_k=3`) using the same local memory embedder within each pair.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/arena-pairs-dark.svg">
@@ -86,4 +86,4 @@ flowchart LR
 
 ## Files and verification
 
-[Public redacted receipts](../results/memoryarena/) · [Paired runners and FastAPI memory servers](../scripts/memoryarena/) · [Reproducibility and rerun commands](reproducibility.md)
+[Step-by-step MemoryArena rerun runbook](runbooks.md#runbook-4-re-run-zexuehememoryarena-all-5-environments) · [Public redacted receipts](../results/memoryarena/) · [Paired runners and FastAPI memory servers](../scripts/memoryarena/) · [Reproducibility and pins](reproducibility.md)
